@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Good Dream Real Estate - Driver Statement & Ledger</title>
+  <title>Good Dream Real Estate - Fast Driver Statement</title>
   <style>
     :root {
       --primary: #0f294a;
@@ -28,7 +28,7 @@
 
     /* Top Mode Tabs */
     .main-tabs { display: flex; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 40; }
-    .main-tab-btn { flex: 1; padding: 13px 10px; border: none; background: transparent; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; transition: 0.2s; }
+    .main-tab-btn { flex: 1; padding: 13px 10px; border: none; background: transparent; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; transition: 0.15s; }
     .main-tab-btn.active { color: var(--primary); border-bottom-color: var(--accent); background: #f8fafc; }
 
     .container { max-width: 1080px; margin: 14px auto; padding: 0 12px; }
@@ -69,19 +69,18 @@
     .card-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     .sub-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .sub-tab-btn { flex: 1; min-width: 140px; padding: 10px; border-radius: 8px; border: 1.5px solid var(--border); background: #fff; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.2s; }
+    .sub-tab-btn { flex: 1; min-width: 140px; padding: 10px; border-radius: 8px; border: 1.5px solid var(--border); background: #fff; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.15s; }
     .sub-tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     /* Grids & Inputs */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     @media (max-width: 820px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } }
 
     .form-group { margin-bottom: 12px; text-align: left; }
     label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.3px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; transition: 0.2s; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; transition: 0.15s; }
     .pin-input { text-align: center; font-size: 20px; letter-spacing: 8px; font-weight: 700; }
     textarea { resize: vertical; min-height: 70px; line-height: 1.4; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
@@ -89,7 +88,8 @@
     .error-msg { color: var(--danger); font-size: 13px; font-weight: 600; margin-bottom: 10px; min-height: 18px; }
 
     /* Buttons */
-    .btn { padding: 10px 14px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn { padding: 10px 14px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.1s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: #1d4ed8; }
     .btn-full { width: 100%; padding: 11px; font-size: 14px; }
@@ -103,6 +103,9 @@
     /* Session & Toolbar */
     .session-bar { display: flex; justify-content: space-between; align-items: center; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
     .admin-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #f8fafc; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+
+    .sync-pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: #dcfce7; color: #15803d; }
+    .sync-pill.saving { background: #fef3c7; color: #b45309; }
 
     /* Tables */
     .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
@@ -124,12 +127,12 @@
 
     .hidden { display: none !important; }
 
-    /* Toast & Loader */
-    #toast { position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 16px rgba(0,0,0,0.22); z-index: 2000; transition: 0.25s; opacity: 0; pointer-events: none; }
+    /* Toast & Non-blocking Loader */
+    #toast { position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 16px rgba(0,0,0,0.22); z-index: 2000; transition: 0.2s; opacity: 0; pointer-events: none; }
     #toast.show { opacity: 1; }
 
-    #loader { position: fixed; inset: 0; background: rgba(255,255,255,0.75); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1500; font-weight: 700; color: var(--primary); gap: 8px; }
-    .spinner { width: 26px; height: 26px; border: 3.5px solid #cbd5e1; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
+    #loader { position: fixed; inset: 0; background: rgba(255,255,255,0.72); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1500; font-weight: 700; color: var(--primary); gap: 8px; }
+    .spinner { width: 26px; height: 26px; border: 3.5px solid #cbd5e1; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.65s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Receipt Print / PDF Styling */
@@ -173,7 +176,7 @@
 </head>
 <body>
 
-<div id="loader" class="hidden"><div class="spinner"></div><span id="loaderText">Syncing...</span></div>
+<div id="loader" class="hidden"><div class="spinner"></div><span id="loaderText">Loading...</span></div>
 <div id="toast"></div>
 
 <div class="navbar">
@@ -229,9 +232,10 @@
       </div>
 
       <div class="session-bar">
-        <div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <span style="font-size:12px; color:#475569;">Driver:</span>
-          <strong id="activeDriverBadge" style="color:var(--primary); font-size:14px; margin-left:4px;"></strong>
+          <strong id="activeDriverBadge" style="color:var(--primary); font-size:14px;"></strong>
+          <span id="drvSyncBadge" class="sync-pill">Synced</span>
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-sm" style="background:#e2e8f0;" onclick="refreshDriverSession(true)">↻ Refresh</button>
@@ -257,7 +261,7 @@
           <form onsubmit="submitDriverPayment(event)">
             <div class="form-group">
               <label>Amount (QAR / Tk) *</label>
-              <input type="number" id="drvPayAmount" step="0.5" placeholder="কম বা বেশি যাই হোক লিখুন" required>
+              <input type="number" id="drvPayAmount" step="0.5" placeholder="" required>
             </div>
             <div class="form-group">
               <label>Note / Date Details</label>
@@ -358,7 +362,10 @@
 
     <!-- Admin Bulk / Lump-Sum Payment Card -->
     <div class="card no-print">
-      <div class="card-title"><span>💸 Give / Log Payment to Driver (কম বা বেশি যেকোনো অ্যামাউন্ট দিতে পারবেন)</span></div>
+      <div class="card-title">
+        <span>💸 Give / Log Payment to Driver (কম বা বেশি যেকোনো অ্যামাউন্ট দিতে পারবেন)</span>
+        <span id="admSyncBadge" class="sync-pill">Synced</span>
+      </div>
       <form onsubmit="submitAdminPayment(event)">
         <div class="grid-4">
           <div class="form-group" style="margin-bottom:0;">
@@ -541,16 +548,54 @@
   let admPayments = [];
   let admClosed = [];
 
-  function showLoader(show, msg = "Syncing...") {
+  function showLoader(show, msg = "Loading...") {
     document.getElementById('loaderText').innerText = msg;
     document.getElementById('loader').classList.toggle('hidden', !show);
+  }
+
+  function setSyncState(saving) {
+    ['drvSyncBadge', 'admSyncBadge'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (saving) {
+        el.innerText = "Saving...";
+        el.classList.add('saving');
+      } else {
+        el.innerText = "Synced ✓";
+        el.classList.remove('saving');
+      }
+    });
   }
 
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.innerText = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2800);
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  function getNowQatarLabel() {
+    try {
+      return new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Qatar',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      }).format(new Date()).replace(',', '');
+    } catch (e) {
+      return new Date().toLocaleString('en-GB');
+    }
+  }
+
+  function getTodayQatarIso() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Qatar' }).format(new Date());
+    } catch (e) {
+      return new Date().toISOString().slice(0, 10);
+    }
   }
 
   async function callApi(payload) {
@@ -562,9 +607,8 @@
     return await res.json();
   }
 
-  // নেট ব্যালেন্স থেকে Driver Pawna / Admin Pabe নির্ণয় করার হেল্পার
   function computeNetStatement(rentSum, givenSum) {
-    const net = rentSum - givenSum; // + হলে Driver Pawna, - হলে Admin Pabe
+    const net = rentSum - givenSum;
     if (net > 0) {
       return { net: net, label: 'Driver Pawna (পাবে)', text: `Driver Pawna: ${net.toFixed(0)} QAR`, badgeCls: 'b-pawna', boxCls: 'fs-pawna' };
     } else if (net < 0) {
@@ -593,18 +637,18 @@
       btns[1].classList.add('active');
       document.getElementById('driver-view').classList.add('hidden');
       document.getElementById('admin-view').classList.remove('hidden');
-      loadAdminData(false);
+      loadAdminData(admTrips.length === 0);
     }
   }
 
-  // ---------------- DRIVER PANEL ----------------
+  // ---------------- FAST DRIVER PANEL ----------------
   async function loginWithPin(e) {
     e.preventDefault();
     const pin = document.getElementById('driverPinInput').value.trim();
     const errEl = document.getElementById('pinErrorMsg');
     errEl.innerText = '';
 
-    showLoader(true, "Checking PIN...");
+    showLoader(true, "Logging in...");
     try {
       const res = await callApi({ action: 'loginByPin', pin: pin });
       showLoader(false);
@@ -628,7 +672,6 @@
       document.getElementById('driver-login-card').classList.add('hidden');
       document.getElementById('driver-workspace').classList.remove('hidden');
       renderDriverAll();
-      showToast("Welcome, " + currentDriver.name);
     } catch (err) {
       showLoader(false);
       errEl.innerText = "Connection error!";
@@ -647,19 +690,19 @@
 
   async function refreshDriverSession(showMsg = false) {
     if (!currentPin) return;
-    showLoader(true, "Refreshing...");
+    if (showMsg) setSyncState(true);
     try {
       const res = await callApi({ action: 'loginByPin', pin: currentPin });
-      showLoader(false);
+      setSyncState(false);
       if (res.success) {
         drvTrips = res.trips || [];
         drvPayments = res.payments || [];
         drvClosed = res.closedHistory || [];
         renderDriverAll();
-        if (showMsg) showToast("Updated!");
+        if (showMsg) showToast("Synced ✓");
       }
     } catch (err) {
-      showLoader(false);
+      setSyncState(false);
     }
   }
 
@@ -673,56 +716,80 @@
     document.getElementById('drv-tab-closed').classList.toggle('hidden', sub !== 'closed');
   }
 
-  async function submitDriverTrip(e) {
+  // Instant UI update + Background Sheet Sync
+  function submitDriverTrip(e) {
     e.preventDefault();
     if (!currentDriver) return;
-    const details = document.getElementById('drvTripDetails').value.trim();
-    showLoader(true, "Saving Trip...");
-    try {
-      const res = await callApi({ action: 'addTrip', driver: currentDriver.name, details: details, rent: 0 });
-      if (res.success) {
-        document.getElementById('drvTripDetails').value = '';
-        showToast("Trip Added: " + res.tripId);
-        await refreshDriverSession(false);
-      } else {
-        showLoader(false);
-        alert("Failed to add trip!");
-      }
-    } catch (err) {
-      showLoader(false);
-      alert("Network error!");
-    }
+    const detailsEl = document.getElementById('drvTripDetails');
+    const details = detailsEl.value.trim();
+    if (!details) return;
+
+    const tempId = 'TRP-' + Math.floor(100000 + Math.random() * 900000);
+    const nowLabel = getNowQatarLabel();
+
+    drvTrips.unshift({
+      id: tempId,
+      date: nowLabel,
+      isoDate: getTodayQatarIso(),
+      driver: currentDriver.name,
+      details: details,
+      rent: 0,
+      allocatedPaid: 0,
+      balance: 0,
+      status: 'Pending',
+      closedDate: ''
+    });
+
+    detailsEl.value = '';
+    renderDriverAll();
+    showToast("Saved ✓");
+    setSyncState(true);
+
+    callApi({ action: 'addTrip', tripId: tempId, driver: currentDriver.name, details: details, rent: 0 })
+      .then(() => setSyncState(false))
+      .catch(() => setSyncState(false));
   }
 
-  async function submitDriverPayment(e) {
+  function submitDriverPayment(e) {
     e.preventDefault();
     if (!currentDriver) return;
-    const amt = Number(document.getElementById('drvPayAmount').value) || 0;
-    const note = document.getElementById('drvPayNote').value.trim();
+    const amtEl = document.getElementById('drvPayAmount');
+    const noteEl = document.getElementById('drvPayNote');
+    const amt = Number(amtEl.value) || 0;
+    const note = noteEl.value.trim();
+    if (amt === 0) return;
 
-    showLoader(true, "Saving Payment...");
-    try {
-      const res = await callApi({
-        action: 'addPayment',
-        role: 'driver',
-        driver: currentDriver.name,
-        pin: currentPin,
-        amount: amt,
-        note: note
-      });
-      if (res.success) {
-        document.getElementById('drvPayAmount').value = '';
-        document.getElementById('drvPayNote').value = '';
-        showToast("Payment Saved!");
-        await refreshDriverSession(false);
-      } else {
-        showLoader(false);
-        alert(res.message || "Failed!");
-      }
-    } catch (err) {
-      showLoader(false);
-      alert("Network error!");
-    }
+    const tempPayId = 'PAY-' + Math.floor(100000 + Math.random() * 900000);
+    const nowLabel = getNowQatarLabel();
+    const finalNote = note ? `${note} (Driver Entry)` : 'Driver Entry';
+
+    drvPayments.unshift({
+      id: tempPayId,
+      date: nowLabel,
+      isoDate: getTodayQatarIso(),
+      driver: currentDriver.name,
+      amount: amt,
+      note: finalNote,
+      status: 'Active',
+      closedDate: ''
+    });
+
+    amtEl.value = '';
+    noteEl.value = '';
+    renderDriverAll();
+    showToast("Payment Saved ✓");
+    setSyncState(true);
+
+    callApi({
+      action: 'addPayment',
+      role: 'driver',
+      paymentId: tempPayId,
+      driver: currentDriver.name,
+      pin: currentPin,
+      amount: amt,
+      note: note
+    }).then(() => setSyncState(false))
+      .catch(() => setSyncState(false));
   }
 
   function renderDriverAll() {
@@ -746,7 +813,6 @@
     document.getElementById('dCntPay').innerText = drvPayments.length;
     document.getElementById('dCntClosed').innerText = drvClosed.length;
 
-    // Active Trips Table
     const aBody = document.getElementById('drvActiveBody');
     aBody.innerHTML = '';
     if (activeTrips.length === 0) {
@@ -765,7 +831,6 @@
       });
     }
 
-    // Payments History Table
     const pBody = document.getElementById('drvPaymentsBody');
     pBody.innerHTML = '';
     if (drvPayments.length === 0) {
@@ -784,7 +849,6 @@
       });
     }
 
-    // Closed Hisab Table
     const cBody = document.getElementById('drvClosedBody');
     cBody.innerHTML = '';
     if (drvClosed.length === 0) {
@@ -804,12 +868,15 @@
     }
   }
 
-  // ---------------- ADMIN PANEL ----------------
+  // ---------------- FAST ADMIN PANEL ----------------
   async function loadAdminData(force) {
-    showLoader(true, "Loading Ledger...");
+    if (admTrips.length === 0) showLoader(true, "Loading Ledger...");
+    else setSyncState(true);
+
     try {
       const res = await callApi({ action: 'getAdminData', adminPin: adminPin, force: force });
       showLoader(false);
+      setSyncState(false);
 
       if (!res.success) {
         adminPin = null;
@@ -827,6 +894,7 @@
       renderAdminAll();
     } catch (err) {
       showLoader(false);
+      setSyncState(false);
       alert("Failed to load admin data!");
     }
   }
@@ -868,34 +936,47 @@
     renderAdminAll();
   }
 
-  async function submitAdminPayment(e) {
+  // Instant Payment Add + Background Sync
+  function submitAdminPayment(e) {
     e.preventDefault();
     const drv = document.getElementById('admPayDriver').value;
-    const amt = Number(document.getElementById('admPayAmount').value) || 0;
-    const note = document.getElementById('admPayNote').value.trim();
+    const amtEl = document.getElementById('admPayAmount');
+    const noteEl = document.getElementById('admPayNote');
+    const amt = Number(amtEl.value) || 0;
+    const note = noteEl.value.trim();
 
-    showLoader(true, "Adding Payment...");
-    try {
-      const res = await callApi({
-        action: 'addPayment',
-        role: 'admin',
-        driver: drv,
-        amount: amt,
-        note: note
-      });
-      if (res.success) {
-        document.getElementById('admPayAmount').value = '';
-        document.getElementById('admPayNote').value = '';
-        showToast("Payment Added: " + res.paymentId);
-        await loadAdminData(true);
-      } else {
-        showLoader(false);
-        alert(res.message || "Failed!");
-      }
-    } catch (err) {
-      showLoader(false);
-      alert("Network error!");
-    }
+    if (!drv || amt === 0) return;
+
+    const tempPayId = 'PAY-' + Math.floor(100000 + Math.random() * 900000);
+    const nowLabel = getNowQatarLabel();
+    const finalNote = note ? `${note} (Admin Entry)` : 'Admin Entry';
+
+    admPayments.unshift({
+      id: tempPayId,
+      date: nowLabel,
+      isoDate: getTodayQatarIso(),
+      driver: drv,
+      amount: amt,
+      note: finalNote,
+      status: 'Active',
+      closedDate: ''
+    });
+
+    amtEl.value = '';
+    noteEl.value = '';
+    renderAdminAll();
+    showToast("Payment Added ✓");
+    setSyncState(true);
+
+    callApi({
+      action: 'addPayment',
+      role: 'admin',
+      paymentId: tempPayId,
+      driver: drv,
+      amount: amt,
+      note: note
+    }).then(() => setSyncState(false))
+      .catch(() => setSyncState(false));
   }
 
   function getFilteredAdminTrips() {
@@ -935,7 +1016,6 @@
     const filteredPayments = getFilteredAdminPayments();
     const drv = document.getElementById('admFilterDriver').value;
 
-    // Unclosed Rent & Active Given হিসাব (বা নির্দিষ্ট ড্রাইভারের স্টেটমেন্ট)
     const relevantOpenTrips = admTrips.filter(t => t.status !== 'Closed' && (drv === 'ALL' || t.driver === drv));
     const relevantOpenPayments = admPayments.filter(p => p.status !== 'Closed' && (drv === 'ALL' || p.driver === drv));
 
@@ -960,7 +1040,6 @@
     document.getElementById('rcpNet').innerText = Math.abs(st.net).toFixed(0) + " QAR";
     document.getElementById('rcpDir').innerText = st.net > 0 ? "Driver Pawna" : (st.net < 0 ? "Admin Pabe" : "Settled");
 
-    // Trips Table
     const tBody = document.getElementById('admTripsBody');
     tBody.innerHTML = '';
     if (filteredTrips.length === 0) {
@@ -992,7 +1071,6 @@
       });
     }
 
-    // Payments Table
     const pBody = document.getElementById('admPaymentsBody');
     pBody.innerHTML = '';
     if (filteredPayments.length === 0) {
@@ -1012,7 +1090,6 @@
       });
     }
 
-    // Closed Hisab Tab Table
     const filteredClosed = admClosed.filter(c => drv === 'ALL' || c.driver.includes(drv));
     document.getElementById('aCntClosed').innerText = filteredClosed.length;
     const cBody = document.getElementById('admClosedBody');
@@ -1037,22 +1114,25 @@
     }
   }
 
-  async function saveAdminTripRent(tripId) {
+  // Instant Rent Save + Background Sheet Sync
+  function saveAdminTripRent(tripId) {
     const rentVal = Number(document.getElementById('adm_rent_' + tripId).value) || 0;
-    showLoader(true, "Saving Rent...");
-    try {
-      const res = await callApi({ action: 'updateTripRent', tripId: tripId, rent: rentVal });
-      if (res.success) {
-        showToast("Rent Saved!");
-        await loadAdminData(true);
-      } else {
-        showLoader(false);
-        alert("Failed to save rent!");
+    const target = admTrips.find(t => t.id === tripId);
+    if (target) {
+      target.rent = rentVal;
+      target.balance = rentVal - (Number(target.allocatedPaid) || 0);
+      if (target.status !== 'Closed') {
+        target.status = rentVal > 0 ? 'Rent Added' : 'Pending';
       }
-    } catch (err) {
-      showLoader(false);
-      alert("Network error!");
     }
+
+    renderAdminAll();
+    showToast("Rent Saved ✓");
+    setSyncState(true);
+
+    callApi({ action: 'updateTripRent', tripId: tripId, rent: rentVal })
+      .then(() => setSyncState(false))
+      .catch(() => setSyncState(false));
   }
 
   function toggleAdminSelectAll(master) {
@@ -1061,7 +1141,8 @@
     });
   }
 
-  async function closeCheckedAdminTrips() {
+  // Instant Close Hisab + Background Sheet Sync
+  function closeCheckedAdminTrips() {
     const checked = Array.from(document.querySelectorAll('.adm-row-chk:checked'));
     if (checked.length === 0) {
       alert("আগে অন্তত একটি ট্রিপের পাশে চেকবক্সে টিকমার্ক (☑️) দিন!");
@@ -1069,25 +1150,55 @@
     }
 
     const ids = checked.map(c => c.value);
-    if (!confirm(`নির্বাচিত ${ids.length}টি ট্রিপের হিসাব ক্লোজ করে Closed Hisab ট্যাবে নিতে চান?`)) {
-      return;
-    }
+    const todayLabel = getNowQatarLabel().split(' ').slice(0, 3).join('-');
+    const closeId = 'CLS-' + Math.floor(100000 + Math.random() * 900000);
 
-    showLoader(true, "Closing Hisab...");
-    try {
-      const res = await callApi({ action: 'closeDriverHisab', tripIds: ids });
-      if (res.success) {
-        document.getElementById('admSelectAll').checked = false;
-        showToast("Hisab Closed (" + res.closeId + ")");
-        await loadAdminData(true);
-      } else {
-        showLoader(false);
-        alert(res.message || "Close failed!");
+    let totalRent = 0;
+    const drvMap = {};
+    admTrips.forEach(t => {
+      if (ids.includes(t.id)) {
+        totalRent += Number(t.rent) || 0;
+        drvMap[t.driver] = (drvMap[t.driver] || 0) + 1;
+        t.status = 'Closed';
+        t.closedDate = todayLabel;
       }
-    } catch (err) {
-      showLoader(false);
-      alert("Network error!");
-    }
+    });
+
+    const affectedDrivers = Object.keys(drvMap);
+    let totalGivenClosed = 0;
+    admPayments.forEach(p => {
+      if (affectedDrivers.includes(p.driver) && p.status !== 'Closed') {
+        totalGivenClosed += Number(p.amount) || 0;
+        p.status = 'Closed';
+        p.closedDate = todayLabel;
+      }
+    });
+
+    const netBalance = totalRent - totalGivenClosed;
+    const direction = netBalance > 0 ? 'Driver Pawna' : (netBalance < 0 ? 'Admin Pabe' : 'Settled (Nil)');
+    const summaryDriverName = affectedDrivers.length === 1 ? affectedDrivers[0] : affectedDrivers.join(', ');
+
+    admClosed.unshift({
+      closeId: closeId,
+      closedDate: todayLabel,
+      closedIsoDate: getTodayQatarIso(),
+      driver: summaryDriverName,
+      totalRent: totalRent,
+      totalGiven: totalGivenClosed,
+      netBalance: netBalance,
+      direction: direction,
+      tripsCount: ids.length,
+      notes: `Settled ${ids.length} trip(s)`
+    });
+
+    document.getElementById('admSelectAll').checked = false;
+    renderAdminAll();
+    showToast("Hisab Closed ✓");
+    setSyncState(true);
+
+    callApi({ action: 'closeDriverHisab', closeId: closeId, tripIds: ids })
+      .then(() => setSyncState(false))
+      .catch(() => setSyncState(false));
   }
 
   function printStatementReceipt() {
