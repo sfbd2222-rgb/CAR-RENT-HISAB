@@ -113,7 +113,7 @@
 </head>
 <body>
 
-<div id="loader"><div class="spinner"></div><span>Checking Access...</span></div>
+<div id="loader" class="hidden"><div class="spinner"></div><span>Connecting...</span></div>
 <div id="toast"></div>
 
 <div class="navbar">
@@ -271,17 +271,18 @@
 </div>
 
 <script>
+  // =========================================================================
+  // ঠিক নিচের লাইনে কোটেশনের (" ") ভেতরে আপনার Apps Script Web App URL (/exec) বসাবেন
+  // =========================================================================
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzARzcs9h6o_lNhz-yVP691lETSe3Wd4katSpfCEUHebwsCMhWI9hRaO9bkAQSeOA/exec";
+
   let currentDriverName = null;
   let currentPin = null;
   let myTrips = [];
 
   let allTrips = [];
   let driverList = [];
-  let adminUnlocked = false;
-
-  window.onload = function() {
-    showLoader(false);
-  };
+  let adminPinSession = null;
 
   function showLoader(show) {
     document.getElementById('loader').classList.toggle('hidden', !show);
@@ -294,6 +295,16 @@
     setTimeout(() => t.classList.remove('show'), 3000);
   }
 
+  // Apps Script API কল করার ফাংশন
+  async function callApi(payload) {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
   function switchTab(tab) {
     const btns = document.querySelectorAll('.nav-btn');
     btns.forEach(b => b.classList.remove('active'));
@@ -303,14 +314,13 @@
       document.getElementById('driver-view').classList.remove('hidden');
       document.getElementById('admin-view').classList.add('hidden');
     } else {
-      if (!adminUnlocked) {
+      if (!adminPinSession) {
         const pin = prompt("Enter Admin PIN (Default: 1234):");
-        if (pin !== "1234") {
-          alert("Wrong PIN!");
+        if (!pin) {
           switchTab('driver');
           return;
         }
-        adminUnlocked = true;
+        adminPinSession = pin;
       }
       btns[1].classList.add('active');
       document.getElementById('driver-view').classList.add('hidden');
@@ -319,16 +329,18 @@
     }
   }
 
-  // PIN দিয়ে লগইন
-  function loginWithPin(e) {
+  // PIN দিয়ে ড্রাইভার লগইন
+  async function loginWithPin(e) {
     e.preventDefault();
     const pin = document.getElementById('driverPinInput').value.trim();
     const errEl = document.getElementById('pinErrorMsg');
     errEl.innerText = '';
 
     showLoader(true);
-    google.script.run.withSuccessHandler(res => {
+    try {
+      const res = await callApi({ action: 'loginByPin', pin: pin });
       showLoader(false);
+
       if (!res.success) {
         document.getElementById('driverPinInput').value = '';
         errEl.innerText = res.message || "PIN ভুল!";
@@ -349,7 +361,10 @@
       document.getElementById('driver-workspace').classList.remove('hidden');
       renderMyTrips();
       showToast("Welcome, " + currentDriverName);
-    }).loginByPin(pin);
+    } catch (err) {
+      showLoader(false);
+      errEl.innerText = "Network Error! Apps Script URL চেক করুন।";
+    }
   }
 
   function logoutDriver() {
@@ -362,34 +377,47 @@
     document.getElementById('driver-login-card').classList.remove('hidden');
   }
 
-  function refreshMyTrips() {
+  async function refreshMyTrips() {
     if (!currentPin) return;
     showLoader(true);
-    google.script.run.withSuccessHandler(res => {
+    try {
+      const res = await callApi({ action: 'loginByPin', pin: currentPin });
       showLoader(false);
       if (res.success) {
         myTrips = res.trips;
         renderMyTrips();
         showToast("Updated!");
       }
-    }).loginByPin(currentPin);
+    } catch (err) {
+      showLoader(false);
+      alert("Refresh failed!");
+    }
   }
 
-  function submitTrip(e) {
+  async function submitTrip(e) {
     e.preventDefault();
     if (!currentDriverName) return;
 
-    const payload = {
-      driver: currentDriverName,
-      details: document.getElementById('tripDetails').value.trim()
-    };
-
+    const details = document.getElementById('tripDetails').value.trim();
     showLoader(true);
-    google.script.run.withSuccessHandler(res => {
-      document.getElementById('tripDetails').value = '';
-      showToast("Trip Submitted! ID: " + res.tripId);
-      refreshMyTrips();
-    }).addTrip(payload);
+    try {
+      const res = await callApi({
+        action: 'addTrip',
+        driver: currentDriverName,
+        details: details
+      });
+      if (res.success) {
+        document.getElementById('tripDetails').value = '';
+        showToast("Trip Submitted! ID: " + res.tripId);
+        await refreshMyTrips();
+      } else {
+        showLoader(false);
+        alert("Submit failed!");
+      }
+    } catch (err) {
+      showLoader(false);
+      alert("Connection error!");
+    }
   }
 
   function renderMyTrips() {
@@ -415,15 +443,27 @@
   }
 
   // Admin Panel Functions
-  function loadAdminData() {
+  async function loadAdminData() {
     showLoader(true);
-    google.script.run.withSuccessHandler(res => {
+    try {
+      const res = await callApi({ action: 'getAdminData', adminPin: adminPinSession });
+      showLoader(false);
+
+      if (!res.success) {
+        adminPinSession = null;
+        alert(res.message || "Wrong Admin PIN!");
+        switchTab('driver');
+        return;
+      }
+
       driverList = res.drivers;
       allTrips = res.trips;
       populateAdminDropdown();
       renderAdminTable();
+    } catch (err) {
       showLoader(false);
-    }).getAdminData();
+      alert("Admin data load failed!");
+    }
   }
 
   function populateAdminDropdown() {
@@ -485,13 +525,22 @@
     document.getElementById('payableDisplay').innerText = totalRent + " QAR";
   }
 
-  function saveRent(tripId) {
+  async function saveRent(tripId) {
     const val = document.getElementById('rent_' + tripId).value;
     showLoader(true);
-    google.script.run.withSuccessHandler(() => {
-      showToast("Rent Updated!");
-      loadAdminData();
-    }).updateRent(tripId, val);
+    try {
+      const res = await callApi({ action: 'updateRent', tripId: tripId, rent: val });
+      if (res.success) {
+        showToast("Rent Updated!");
+        await loadAdminData();
+      } else {
+        showLoader(false);
+        alert("Update failed!");
+      }
+    } catch (err) {
+      showLoader(false);
+      alert("Error updating rent!");
+    }
   }
 
   function printVoucher() {
@@ -502,7 +551,7 @@
     window.print();
   }
 
-  function closeDriverHisab() {
+  async function closeDriverHisab() {
     const dFilter = document.getElementById('filterDriver').value;
     if (dFilter === 'ALL') {
       alert("হিসাব ক্লোজ করার আগে দয়া করে নির্দিষ্ট একজন Driver সিলেক্ট করুন!");
@@ -522,10 +571,19 @@
 
     const ids = openTrips.map(t => t.id);
     showLoader(true);
-    google.script.run.withSuccessHandler(() => {
-      showToast("Hisab Closed Successfully!");
-      loadAdminData();
-    }).closeAccounts(ids);
+    try {
+      const res = await callApi({ action: 'closeAccounts', tripIds: ids });
+      if (res.success) {
+        showToast("Hisab Closed Successfully!");
+        await loadAdminData();
+      } else {
+        showLoader(false);
+        alert("Failed to close!");
+      }
+    } catch (err) {
+      showLoader(false);
+      alert("Connection error!");
+    }
   }
 </script>
 
