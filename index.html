@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Good Dream Real Estate - Trip & Rent Portal</title>
+  <title>Good Dream Real Estate - Driver Statement & Ledger</title>
   <style>
     :root {
       --primary: #0f294a;
@@ -19,63 +19,71 @@
       --danger: #dc2626;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 65px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 70px; }
 
-    /* Top Header */
-    .navbar { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; padding: 16px; text-align: center; box-shadow: 0 4px 12px rgba(15, 41, 74, 0.16); }
-    .navbar h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
-    .navbar p { font-size: 12px; opacity: 0.88; margin-top: 3px; }
+    /* Header */
+    .navbar { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; padding: 15px 16px; text-align: center; box-shadow: 0 4px 12px rgba(15, 41, 74, 0.16); }
+    .navbar h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.4px; }
+    .navbar p { font-size: 12px; opacity: 0.88; margin-top: 2px; }
 
-    /* Main Mode Tabs */
-    .main-tabs { display: flex; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 30; }
+    /* Top Mode Tabs */
+    .main-tabs { display: flex; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 40; }
     .main-tab-btn { flex: 1; padding: 13px 10px; border: none; background: transparent; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; transition: 0.2s; }
     .main-tab-btn.active { color: var(--primary); border-bottom-color: var(--accent); background: #f8fafc; }
 
-    .container { max-width: 1060px; margin: 16px auto; padding: 0 12px; }
+    .container { max-width: 1080px; margin: 14px auto; padding: 0 12px; }
 
-    /* Floating / Sticky Balance Bar */
-    .floating-balance {
+    /* Floating / Sticky Statement Bar */
+    .floating-statement {
       position: sticky;
       top: 47px;
-      z-index: 25;
-      background: rgba(15, 41, 74, 0.96);
+      z-index: 30;
+      background: rgba(15, 41, 74, 0.97);
       backdrop-filter: blur(8px);
       color: #fff;
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 14px;
-      box-shadow: 0 8px 20px rgba(15, 41, 74, 0.22);
+      box-shadow: 0 8px 22px rgba(15, 41, 74, 0.24);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       text-align: center;
+      align-items: center;
     }
-    .fb-item small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8; }
-    .fb-item strong { display: block; font-size: 15px; margin-top: 2px; }
-    .fb-paid strong { color: #34d399; }
-    .fb-due strong { color: #fbbf24; }
+    .fs-box small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; opacity: 0.82; }
+    .fs-box strong { display: block; font-size: 15px; margin-top: 2px; }
+    .fs-given strong { color: #34d399; }
+    .fs-pawna strong { color: #fbbf24; }
+    .fs-pabe strong { color: #fda4af; }
+    .fs-nil strong { color: #93c5fd; }
 
-    /* Cards */
+    @media (max-width: 680px) {
+      .floating-statement { grid-template-columns: repeat(2, 1fr); top: 45px; padding: 10px; gap: 10px; }
+      .fs-box strong { font-size: 14px; }
+    }
+
+    /* Cards & Subtabs */
     .card { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); border: 1px solid var(--border); margin-bottom: 16px; }
     .login-card { max-width: 400px; margin: 28px auto; text-align: center; }
-    .card-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
-    /* Sub Tabs inside Driver Panel */
-    .sub-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-    .sub-tab-btn { flex: 1; padding: 10px; border-radius: 8px; border: 1.5px solid var(--border); background: #fff; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.2s; }
+    .sub-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .sub-tab-btn { flex: 1; min-width: 140px; padding: 10px; border-radius: 8px; border: 1.5px solid var(--border); background: #fff; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.2s; }
     .sub-tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Forms & Inputs */
+    /* Grids & Inputs */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    @media (max-width: 768px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } .floating-balance { top: 45px; padding: 10px; } .fb-item strong { font-size: 13px; } }
+    @media (max-width: 820px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
     .form-group { margin-bottom: 12px; text-align: left; }
     label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.3px; }
     input, select, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; transition: 0.2s; }
     .pin-input { text-align: center; font-size: 20px; letter-spacing: 8px; font-weight: 700; }
-    textarea { resize: vertical; min-height: 75px; line-height: 1.4; }
+    textarea { resize: vertical; min-height: 70px; line-height: 1.4; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
 
     .error-msg { color: var(--danger); font-size: 13px; font-weight: 600; margin-bottom: 10px; min-height: 18px; }
@@ -84,7 +92,7 @@
     .btn { padding: 10px 14px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: #1d4ed8; }
-    .btn-full { width: 100%; padding: 12px; font-size: 14px; }
+    .btn-full { width: 100%; padding: 11px; font-size: 14px; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-success:hover { background: #047857; }
     .btn-dark { background: #1e293b; color: #fff; }
@@ -92,14 +100,9 @@
     .btn-outline-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; }
 
-    /* Session Banner */
-    .session-bar { display: flex; justify-content: space-between; align-items: center; background: #eff6ff; border: 1px solid #bfdbfe; padding: 11px 14px; border-radius: 10px; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
-
-    /* Admin Action Bar */
+    /* Session & Toolbar */
+    .session-bar { display: flex; justify-content: space-between; align-items: center; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
     .admin-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #f8fafc; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
-    .toolbar-stats { display: flex; gap: 16px; flex-wrap: wrap; }
-    .toolbar-stats div span { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; display: block; }
-    .toolbar-stats div strong { font-size: 16px; color: var(--primary); }
 
     /* Tables */
     .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
@@ -115,6 +118,9 @@
     .b-pending { background: #fef3c7; color: #b45309; }
     .b-added { background: #dbeafe; color: #1d4ed8; }
     .b-closed { background: #dcfce7; color: #15803d; }
+    .b-pawna { background: #fef3c7; color: #92400e; }
+    .b-pabe { background: #fee2e2; color: #991b1b; }
+    .b-nil { background: #e0f2fe; color: #075985; }
 
     .hidden { display: none !important; }
 
@@ -122,15 +128,15 @@
     #toast { position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 16px rgba(0,0,0,0.22); z-index: 2000; transition: 0.25s; opacity: 0; pointer-events: none; }
     #toast.show { opacity: 1; }
 
-    #loader { position: fixed; inset: 0; background: rgba(255,255,255,0.78); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1500; font-weight: 700; color: var(--primary); gap: 8px; }
-    .spinner { width: 28px; height: 28px; border: 3.5px solid #cbd5e1; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
+    #loader { position: fixed; inset: 0; background: rgba(255,255,255,0.75); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1500; font-weight: 700; color: var(--primary); gap: 8px; }
+    .spinner { width: 26px; height: 26px; border: 3.5px solid #cbd5e1; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Print / PDF Receipt Styling */
+    /* Receipt Print / PDF Styling */
     .receipt-head, .receipt-summary, .receipt-foot { display: none; }
     @media print {
       body { background: #fff; padding: 0; color: #000; }
-      .navbar, .main-tabs, .floating-balance, #driver-view, .no-print, .admin-toolbar { display: none !important; }
+      .navbar, .main-tabs, .floating-statement, .sub-tabs, #driver-view, .no-print, .admin-toolbar { display: none !important; }
       .container { max-width: 100%; margin: 0; padding: 0; }
       .card { border: none; box-shadow: none; padding: 0; margin: 0; }
       .table-wrap { border: none; overflow: visible; }
@@ -140,21 +146,16 @@
       .num-input { border: none; background: transparent; padding: 0; width: auto; font-weight: 700; color: #000; }
       .chk-col { display: none !important; }
 
-      .receipt-head {
-        display: block;
-        border-bottom: 2px solid #0f294a;
-        padding-bottom: 10px;
-        margin-bottom: 12px;
-      }
-      .receipt-top-row { display: flex; justify-content: space-between; align-items: flex-start; }
+      .receipt-head { display: block; border-bottom: 2px solid #0f294a; padding-bottom: 10px; margin-bottom: 12px; }
+      .receipt-top { display: flex; justify-content: space-between; align-items: flex-start; }
       .receipt-company h2 { font-size: 18px; color: #0f294a; }
       .receipt-company p { font-size: 11px; color: #334155; }
       .receipt-meta { text-align: right; font-size: 11px; line-height: 1.5; }
 
       .receipt-summary {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
         margin: 12px 0;
         padding: 10px;
         border: 1px solid #94a3b8;
@@ -163,26 +164,21 @@
         print-color-adjust: exact;
       }
       .receipt-summary div span { font-size: 10px; text-transform: uppercase; font-weight: 700; display: block; color: #475569; }
-      .receipt-summary div strong { font-size: 14px; color: #000; }
+      .receipt-summary div strong { font-size: 13px; color: #000; }
 
-      .receipt-foot {
-        display: flex;
-        justify-content: space-between;
-        margin-top: 45px;
-        padding-top: 10px;
-      }
+      .receipt-foot { display: flex; justify-content: space-between; margin-top: 45px; padding-top: 10px; }
       .sig-box { width: 175px; border-top: 1px solid #000; text-align: center; padding-top: 5px; font-size: 11px; font-weight: 700; }
     }
   </style>
 </head>
 <body>
 
-<div id="loader" class="hidden"><div class="spinner"></div><span id="loaderText">Loading...</span></div>
+<div id="loader" class="hidden"><div class="spinner"></div><span id="loaderText">Syncing...</span></div>
 <div id="toast"></div>
 
 <div class="navbar">
   <h1>GOOD DREAM REAL ESTATE</h1>
-  <p>Driver Trip, Payment & Settlement Portal</p>
+  <p>Driver Trip, Payment & Settlement Statement</p>
 </div>
 
 <div class="main-tabs">
@@ -195,7 +191,7 @@
   <!-- ================= DRIVER PANEL ================= -->
   <div id="driver-view">
 
-    <!-- Step 1: PIN Only Login -->
+    <!-- PIN Only Login -->
     <div id="driver-login-card" class="card login-card">
       <h3 style="color:var(--primary); margin-bottom:5px;">Driver PIN Login</h3>
       <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">সঠিক PIN দিলে সরাসরি আপনার পেজ ওপেন হবে</p>
@@ -209,22 +205,26 @@
       </form>
     </div>
 
-    <!-- Step 2: Logged-In Driver Workspace -->
+    <!-- Driver Workspace -->
     <div id="driver-workspace" class="hidden">
 
-      <!-- Floating / Sticky Summary (মোট Rent, কত টাকা দিয়েছে, কত বাকি) -->
-      <div class="floating-balance">
-        <div class="fb-item">
-          <small>Total Rent</small>
-          <strong id="drvTotalRent">0 QAR</strong>
+      <!-- Floating / Sticky Statement -->
+      <div class="floating-statement">
+        <div class="fs-box">
+          <small>Total Rent (পাওনা)</small>
+          <strong id="drvRentSum">0 QAR</strong>
         </div>
-        <div class="fb-item fb-paid">
-          <small>Total Paid / Given</small>
-          <strong id="drvTotalPaid">0 QAR</strong>
+        <div class="fs-box fs-given">
+          <small>Total Given (দিয়েছে/পেয়েছে)</small>
+          <strong id="drvGivenSum">0 QAR</strong>
         </div>
-        <div class="fb-item fb-due">
-          <small>Balance Due (Baki)</small>
-          <strong id="drvTotalDue">0 QAR</strong>
+        <div class="fs-box" id="drvNetBox">
+          <small id="drvNetLabel">Net Balance</small>
+          <strong id="drvNetVal">0 QAR</strong>
+        </div>
+        <div class="fs-box">
+          <small>Hisab Status</small>
+          <strong id="drvHisabTag">-</strong>
         </div>
       </div>
 
@@ -234,43 +234,50 @@
           <strong id="activeDriverBadge" style="color:var(--primary); font-size:14px; margin-left:4px;"></strong>
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-sm" style="background:#e2e8f0;" onclick="refreshMyTrips(true)">↻ Refresh</button>
+          <button class="btn btn-sm" style="background:#e2e8f0;" onclick="refreshDriverSession(true)">↻ Refresh</button>
           <button class="btn btn-outline-danger btn-sm" onclick="logoutDriver()">Lock / Exit</button>
         </div>
       </div>
 
-      <!-- New Trip Form -->
-      <div class="card">
-        <div class="card-title"><span>Submit New Trip</span></div>
-        <form id="tripForm" onsubmit="submitTrip(event)">
-          <div class="form-group">
-            <label>Trip Details (কোথায় গেলেন এবং কী কাজ - বিস্তারিত লিখুন) *</label>
-            <textarea id="tripDetails" placeholder="যেমন: Office থেকে Villa 25 এ AC Maintenance এর জন্য গেছি..." required></textarea>
-          </div>
-          <div class="grid-2">
+      <!-- Entry Forms: New Trip + Give/Log Payment -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Submit New Trip</span></div>
+          <form onsubmit="submitDriverTrip(event)">
             <div class="form-group">
-              <label>Paid / Given Amount (টাকা পেলে/দিলে লিখুন - অপশনাল)</label>
-              <input type="number" id="newTripPaid" min="0" step="0.5" value="0" placeholder="0">
+              <label>Trip Details (কোথায় গেলেন ও কী কাজ) *</label>
+              <textarea id="drvTripDetails" placeholder="যেমন: Office থেকে Villa 25 এ AC Maintenance..." required></textarea>
             </div>
-            <div class="form-group" style="display:flex; align-items:flex-end;">
-              <button type="submit" class="btn btn-primary btn-full">Submit Trip</button>
-            </div>
-          </div>
-        </form>
-      </div>
-
-      <!-- Driver Sub-Tabs: Active/Pending vs Closed Hisab -->
-      <div class="sub-tabs">
-        <button id="subTabActive" class="sub-tab-btn active" onclick="switchDriverSubTab('active')">📋 Active & Pending (<span id="countActive">0</span>)</button>
-        <button id="subTabClosed" class="sub-tab-btn" onclick="switchDriverSubTab('closed')">✅ Closed Hisab (<span id="countClosed">0</span>)</button>
-      </div>
-
-      <!-- Active & Pending Trips Card -->
-      <div id="driver-active-card" class="card">
-        <div class="card-title">
-          <span>Active & Pending Trips</span>
-          <small style="color:var(--muted); font-weight:500;">কত টাকা পেয়েছেন/দিয়েছেন এখানে লিখে Save করুন</small>
+            <button type="submit" class="btn btn-primary btn-full">Submit Trip</button>
+          </form>
         </div>
+
+        <div class="card">
+          <div class="card-title"><span>Log Payment / Amount Given</span></div>
+          <form onsubmit="submitDriverPayment(event)">
+            <div class="form-group">
+              <label>Amount (QAR / Tk) *</label>
+              <input type="number" id="drvPayAmount" step="0.5" placeholder="কম বা বেশি যাই হোক লিখুন" required>
+            </div>
+            <div class="form-group">
+              <label>Note / Date Details</label>
+              <input type="text" id="drvPayNote" placeholder="যেমন: Cash / Advance / Partial">
+            </div>
+            <button type="submit" class="btn btn-success btn-full">Save Payment Entry</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 3 Separate Tabs inside Driver Panel -->
+      <div class="sub-tabs">
+        <button id="dSubActive" class="sub-tab-btn active" onclick="switchDriverSub('active')">📋 Active Trips (<span id="dCntActive">0</span>)</button>
+        <button id="dSubPayments" class="sub-tab-btn" onclick="switchDriverSub('payments')">💳 Payment History (<span id="dCntPay">0</span>)</button>
+        <button id="dSubClosed" class="sub-tab-btn" onclick="switchDriverSub('closed')">✅ Closed Hisab (<span id="dCntClosed">0</span>)</button>
+      </div>
+
+      <!-- Driver Active Trips -->
+      <div id="drv-tab-active" class="card">
+        <div class="card-title"><span>Active Trips</span></div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -278,33 +285,47 @@
                 <th>Date / ID</th>
                 <th>Trip Details</th>
                 <th>Rent</th>
-                <th>Paid (Tk)</th>
-                <th>Baki</th>
-                <th>Update Paid</th>
                 <th>Status</th>
               </tr>
             </thead>
-            <tbody id="driverActiveBody"></tbody>
+            <tbody id="drvActiveBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- Closed Hisab Card -->
-      <div id="driver-closed-card" class="card hidden">
-        <div class="card-title"><span>Closed Hisab History</span></div>
+      <!-- Driver Payment History -->
+      <div id="drv-tab-payments" class="card hidden">
+        <div class="card-title"><span>Payment History (কবে কত টাকা দেওয়া/নেওয়া হয়েছে)</span></div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Trip Date / ID</th>
-                <th>Trip Details</th>
-                <th>Rent</th>
-                <th>Paid (Tk)</th>
-                <th>Baki</th>
-                <th>Closed Date</th>
+                <th>Date & Time / ID</th>
+                <th>Amount Given</th>
+                <th>Note</th>
+                <th>Status</th>
               </tr>
             </thead>
-            <tbody id="driverClosedBody"></tbody>
+            <tbody id="drvPaymentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Driver Closed Hisab -->
+      <div id="drv-tab-closed" class="card hidden">
+        <div class="card-title"><span>Closed Hisab Archive</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Close ID / Date</th>
+                <th>Total Rent</th>
+                <th>Total Given</th>
+                <th>Net Settlement</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="drvClosedBody"></tbody>
           </table>
         </div>
       </div>
@@ -315,29 +336,68 @@
   <!-- ================= ADMIN PANEL ================= -->
   <div id="admin-view" class="hidden">
 
-    <!-- Floating / Sticky Admin Summary -->
-    <div class="floating-balance">
-      <div class="fb-item">
-        <small>Filtered Rent</small>
+    <!-- Floating / Sticky Admin Statement -->
+    <div class="floating-statement">
+      <div class="fs-box">
+        <small>Total Rent (পাওনা)</small>
         <strong id="admFloatRent">0 QAR</strong>
       </div>
-      <div class="fb-item fb-paid">
-        <small>Filtered Paid / Given</small>
-        <strong id="admFloatPaid">0 QAR</strong>
+      <div class="fs-box fs-given">
+        <small>Total Given (দেওয়া হয়েছে)</small>
+        <strong id="admFloatGiven">0 QAR</strong>
       </div>
-      <div class="fb-item fb-due">
-        <small>Filtered Balance Due</small>
-        <strong id="admFloatDue">0 QAR</strong>
+      <div class="fs-box" id="admFloatNetBox">
+        <small id="admFloatNetLabel">Net Balance</small>
+        <strong id="admFloatNetVal">0 QAR</strong>
+      </div>
+      <div class="fs-box">
+        <small>Hisab Position</small>
+        <strong id="admFloatDir">-</strong>
       </div>
     </div>
 
-    <div class="card">
-      <!-- Print / PDF Receipt Header -->
+    <!-- Admin Bulk / Lump-Sum Payment Card -->
+    <div class="card no-print">
+      <div class="card-title"><span>💸 Give / Log Payment to Driver (কম বা বেশি যেকোনো অ্যামাউন্ট দিতে পারবেন)</span></div>
+      <form onsubmit="submitAdminPayment(event)">
+        <div class="grid-4">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Select Driver *</label>
+            <select id="admPayDriver" required>
+              <option value="">Choose driver...</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Amount Given (QAR) *</label>
+            <input type="number" id="admPayAmount" step="0.5" placeholder="e.g. 50 / 200 / 500" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Note / Payment Mode</label>
+            <input type="text" id="admPayNote" placeholder="e.g. Cash / Advance / Bank">
+          </div>
+          <div class="form-group" style="margin-bottom:0; display:flex; align-items:flex-end;">
+            <button type="submit" class="btn btn-success btn-full">+ Add Payment</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Admin Sub Tabs: Active Ledger vs Closed Hisab Tab -->
+    <div class="sub-tabs no-print">
+      <button id="aSubActive" class="sub-tab-btn active" onclick="switchAdminSub('active')">📊 Active Trips & Statement</button>
+      <button id="aSubPayments" class="sub-tab-btn" onclick="switchAdminSub('payments')">💳 All Payment History</button>
+      <button id="aSubClosed" class="sub-tab-btn" onclick="switchAdminSub('closed')">✅ Closed Hisab Tab (<span id="aCntClosed">0</span>)</button>
+    </div>
+
+    <!-- ADMIN TAB 1: ACTIVE TRIPS & STATEMENT -->
+    <div id="adm-tab-active" class="card">
+
+      <!-- Receipt Print Header -->
       <div class="receipt-head">
-        <div class="receipt-top-row">
+        <div class="receipt-top">
           <div class="receipt-company">
             <h2>GOOD DREAM REAL ESTATE</h2>
-            <p>Doha, State of Qatar • Driver Trip & Payment Receipt</p>
+            <p>Doha, Qatar • Driver Trip & Payment Statement</p>
           </div>
           <div class="receipt-meta" id="receiptMeta"></div>
         </div>
@@ -347,50 +407,49 @@
       <div class="grid-4 no-print" style="margin-bottom:14px;">
         <div>
           <label>Driver</label>
-          <select id="admFilterDriver" onchange="renderAdminTable()">
+          <select id="admFilterDriver" onchange="renderAdminAll()">
             <option value="ALL">All Drivers</option>
           </select>
         </div>
         <div>
-          <label>Status</label>
-          <select id="admFilterStatus" onchange="renderAdminTable()">
-            <option value="OPEN">Unclosed (Pending + Rent Added)</option>
+          <label>Trip Status</label>
+          <select id="admFilterStatus" onchange="renderAdminAll()">
+            <option value="OPEN">Unclosed Trips</option>
             <option value="ALL">All Trips</option>
-            <option value="Closed">Closed Only</option>
+            <option value="Closed">Closed Trips</option>
           </select>
         </div>
         <div>
           <label>From Date</label>
-          <input type="date" id="admFromDate" onchange="renderAdminTable()">
+          <input type="date" id="admFromDate" onchange="renderAdminAll()">
         </div>
         <div>
           <label>To Date</label>
-          <input type="date" id="admToDate" onchange="renderAdminTable()">
+          <input type="date" id="admToDate" onchange="renderAdminAll()">
         </div>
       </div>
 
-      <!-- Toolbar: Auto Totals + Close + Print/PDF -->
+      <!-- Admin Toolbar -->
       <div class="admin-toolbar">
-        <div class="toolbar-stats">
-          <div><span>Trips</span><strong id="admStatCount">0</strong></div>
-          <div><span>Total Rent</span><strong id="admStatRent">0 QAR</strong></div>
-          <div><span>Total Paid</span><strong id="admStatPaid" style="color:var(--success);">0 QAR</strong></div>
-          <div><span>Balance Due</span><strong id="admStatDue" style="color:var(--warning);">0 QAR</strong></div>
+        <div>
+          <span style="font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase;">Statement Summary:</span>
+          <div id="admStatementBanner" style="font-size:15px; font-weight:700; color:var(--primary); margin-top:2px;"></div>
         </div>
 
         <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-sm" style="background:#e2e8f0;" onclick="resetAdminFilters()">Clear Filter</button>
+          <button class="btn btn-sm" style="background:#e2e8f0;" onclick="resetAdminFilters()">Reset</button>
           <button class="btn btn-sm" style="background:#e2e8f0;" onclick="loadAdminData(true)">↻ Sync</button>
-          <button class="btn btn-dark btn-sm" onclick="printReceipt()">🖨️ Print / Save PDF</button>
-          <button class="btn btn-success btn-sm" onclick="closeCheckedTrips()">✔️ Close Selected</button>
+          <button class="btn btn-dark btn-sm" onclick="printStatementReceipt()">🖨️ Print / Save PDF</button>
+          <button class="btn btn-success btn-sm" onclick="closeCheckedAdminTrips()">✔️ Close Checked</button>
         </div>
       </div>
 
-      <!-- Print Summary Box -->
+      <!-- Print Receipt Summary Box -->
       <div class="receipt-summary">
         <div><span>Total Rent</span><strong id="rcpRent">0 QAR</strong></div>
-        <div><span>Total Paid / Given</span><strong id="rcpPaid">0 QAR</strong></div>
-        <div><span>Remaining Balance</span><strong id="rcpDue">0 QAR</strong></div>
+        <div><span>Total Given</span><strong id="rcpGiven">0 QAR</strong></div>
+        <div><span>Net Balance</span><strong id="rcpNet">0 QAR</strong></div>
+        <div><span>Position</span><strong id="rcpDir">-</strong></div>
       </div>
 
       <div class="table-wrap">
@@ -398,50 +457,92 @@
           <thead>
             <tr>
               <th class="chk-col no-print" style="width:34px; text-align:center;">
-                <input type="checkbox" id="selectAllChk" class="chk-box" onclick="toggleSelectAll(this)">
+                <input type="checkbox" id="admSelectAll" class="chk-box" onclick="toggleAdminSelectAll(this)">
               </th>
               <th>Date / ID</th>
               <th>Driver</th>
               <th>Trip Details</th>
-              <th>Rent</th>
-              <th>Paid (Tk)</th>
-              <th>Baki</th>
-              <th class="no-print">Save</th>
+              <th>Rent (QAR)</th>
+              <th class="no-print">Save Rent</th>
               <th>Status</th>
             </tr>
           </thead>
-          <tbody id="adminTableBody"></tbody>
+          <tbody id="admTripsBody"></tbody>
         </table>
       </div>
 
-      <!-- Print Receipt Signatures -->
+      <!-- Print Signatures -->
       <div class="receipt-foot">
         <div class="sig-box">Driver Signature</div>
-        <div class="sig-box">Accounts / Prepared By</div>
-        <div class="sig-box">Authorized By (Mudeer)</div>
+        <div class="sig-box">Prepared By (Accounts)</div>
+        <div class="sig-box">Approved By (Mudeer)</div>
       </div>
     </div>
+
+    <!-- ADMIN TAB 2: PAYMENT HISTORY -->
+    <div id="adm-tab-payments" class="card hidden">
+      <div class="card-title"><span>Payment History Log (কবে কাকে কত টাকা দেওয়া হয়েছে)</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date & Time / ID</th>
+              <th>Driver</th>
+              <th>Amount Given (QAR)</th>
+              <th>Note</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="admPaymentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ADMIN TAB 3: CLOSED HISAB TAB -->
+    <div id="adm-tab-closed" class="card hidden">
+      <div class="card-title"><span>Closed Hisab Tab (ক্লোজ করা হিসাবসমূহ)</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Close ID / Date</th>
+              <th>Driver</th>
+              <th>Total Rent</th>
+              <th>Total Given</th>
+              <th>Net Balance</th>
+              <th>Direction</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody id="admClosedBody"></tbody>
+        </table>
+      </div>
+    </div>
+
   </div>
 
 </div>
 
 <script>
   // =========================================================================
-  // নিচের লিংকে আপনার Apps Script Web App URL (/exec) বসানো আছে
+  // আপনার Apps Script Web App URL (/exec)
   // =========================================================================
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzARzcs9h6o_lNhz-yVP691lETSe3Wd4katSpfCEUHebwsCMhWI9hRaO9bkAQSeOA/exec";
 
   let currentDriver = null;
   let currentPin = null;
-  let myTrips = [];
-  let currentDriverSubTab = 'active';
+  let drvTrips = [];
+  let drvPayments = [];
+  let drvClosed = [];
 
-  let allTrips = [];
-  let driverList = [];
   let adminPin = null;
+  let admDrivers = [];
+  let admTrips = [];
+  let admPayments = [];
+  let admClosed = [];
 
-  function showLoader(show, text = "Loading...") {
-    document.getElementById('loaderText').innerText = text;
+  function showLoader(show, msg = "Syncing...") {
+    document.getElementById('loaderText').innerText = msg;
     document.getElementById('loader').classList.toggle('hidden', !show);
   }
 
@@ -461,11 +562,22 @@
     return await res.json();
   }
 
-  function switchMainTab(tab) {
+  // নেট ব্যালেন্স থেকে Driver Pawna / Admin Pabe নির্ণয় করার হেল্পার
+  function computeNetStatement(rentSum, givenSum) {
+    const net = rentSum - givenSum; // + হলে Driver Pawna, - হলে Admin Pabe
+    if (net > 0) {
+      return { net: net, label: 'Driver Pawna (পাবে)', text: `Driver Pawna: ${net.toFixed(0)} QAR`, badgeCls: 'b-pawna', boxCls: 'fs-pawna' };
+    } else if (net < 0) {
+      return { net: net, label: 'Admin Pabe (অগ্রিম বেশি)', text: `Admin Pabe: ${Math.abs(net).toFixed(0)} QAR`, badgeCls: 'b-pabe', boxCls: 'fs-pabe' };
+    }
+    return { net: 0, label: 'Settled (সমান)', text: 'Settled: 0 QAR', badgeCls: 'b-nil', boxCls: 'fs-nil' };
+  }
+
+  function switchMainTab(mode) {
     const btns = document.querySelectorAll('.main-tab-btn');
     btns.forEach(b => b.classList.remove('active'));
 
-    if (tab === 'driver') {
+    if (mode === 'driver') {
       btns[0].classList.add('active');
       document.getElementById('driver-view').classList.remove('hidden');
       document.getElementById('admin-view').classList.add('hidden');
@@ -485,14 +597,14 @@
     }
   }
 
-  // ---------------- DRIVER PANEL LOGIC ----------------
+  // ---------------- DRIVER PANEL ----------------
   async function loginWithPin(e) {
     e.preventDefault();
     const pin = document.getElementById('driverPinInput').value.trim();
     const errEl = document.getElementById('pinErrorMsg');
     errEl.innerText = '';
 
-    showLoader(true, "Verifying PIN...");
+    showLoader(true, "Checking PIN...");
     try {
       const res = await callApi({ action: 'loginByPin', pin: pin });
       showLoader(false);
@@ -505,7 +617,9 @@
 
       currentDriver = res.driver;
       currentPin = pin;
-      myTrips = res.trips || [];
+      drvTrips = res.trips || [];
+      drvPayments = res.payments || [];
+      drvClosed = res.closedHistory || [];
 
       document.getElementById('driverPinInput').value = '';
       document.getElementById('activeDriverBadge').innerText =
@@ -513,31 +627,35 @@
 
       document.getElementById('driver-login-card').classList.add('hidden');
       document.getElementById('driver-workspace').classList.remove('hidden');
-      renderDriverPanel();
+      renderDriverAll();
       showToast("Welcome, " + currentDriver.name);
     } catch (err) {
       showLoader(false);
-      errEl.innerText = "Connection error! URL চেক করুন।";
+      errEl.innerText = "Connection error!";
     }
   }
 
   function logoutDriver() {
     currentDriver = null;
     currentPin = null;
-    myTrips = [];
+    drvTrips = [];
+    drvPayments = [];
+    drvClosed = [];
     document.getElementById('driver-workspace').classList.add('hidden');
     document.getElementById('driver-login-card').classList.remove('hidden');
   }
 
-  async function refreshMyTrips(showMsg = false) {
+  async function refreshDriverSession(showMsg = false) {
     if (!currentPin) return;
-    showLoader(true, "Syncing...");
+    showLoader(true, "Refreshing...");
     try {
       const res = await callApi({ action: 'loginByPin', pin: currentPin });
       showLoader(false);
       if (res.success) {
-        myTrips = res.trips || [];
-        renderDriverPanel();
+        drvTrips = res.trips || [];
+        drvPayments = res.payments || [];
+        drvClosed = res.closedHistory || [];
+        renderDriverAll();
         if (showMsg) showToast("Updated!");
       }
     } catch (err) {
@@ -545,37 +663,30 @@
     }
   }
 
-  function switchDriverSubTab(sub) {
-    currentDriverSubTab = sub;
-    document.getElementById('subTabActive').classList.toggle('active', sub === 'active');
-    document.getElementById('subTabClosed').classList.toggle('active', sub === 'closed');
-    document.getElementById('driver-active-card').classList.toggle('hidden', sub !== 'active');
-    document.getElementById('driver-closed-card').classList.toggle('hidden', sub !== 'closed');
+  function switchDriverSub(sub) {
+    document.getElementById('dSubActive').classList.toggle('active', sub === 'active');
+    document.getElementById('dSubPayments').classList.toggle('active', sub === 'payments');
+    document.getElementById('dSubClosed').classList.toggle('active', sub === 'closed');
+
+    document.getElementById('drv-tab-active').classList.toggle('hidden', sub !== 'active');
+    document.getElementById('drv-tab-payments').classList.toggle('hidden', sub !== 'payments');
+    document.getElementById('drv-tab-closed').classList.toggle('hidden', sub !== 'closed');
   }
 
-  async function submitTrip(e) {
+  async function submitDriverTrip(e) {
     e.preventDefault();
     if (!currentDriver) return;
-
-    const details = document.getElementById('tripDetails').value.trim();
-    const paid = Number(document.getElementById('newTripPaid').value) || 0;
-
+    const details = document.getElementById('drvTripDetails').value.trim();
     showLoader(true, "Saving Trip...");
     try {
-      const res = await callApi({
-        action: 'addTrip',
-        driver: currentDriver.name,
-        details: details,
-        paid: paid
-      });
+      const res = await callApi({ action: 'addTrip', driver: currentDriver.name, details: details, rent: 0 });
       if (res.success) {
-        document.getElementById('tripDetails').value = '';
-        document.getElementById('newTripPaid').value = '0';
+        document.getElementById('drvTripDetails').value = '';
         showToast("Trip Added: " + res.tripId);
-        await refreshMyTrips(false);
+        await refreshDriverSession(false);
       } else {
         showLoader(false);
-        alert("Failed to submit!");
+        alert("Failed to add trip!");
       }
     } catch (err) {
       showLoader(false);
@@ -583,25 +694,30 @@
     }
   }
 
-  async function saveDriverPaid(tripId) {
-    const inputEl = document.getElementById('drv_paid_' + tripId);
-    const paidVal = Number(inputEl.value) || 0;
+  async function submitDriverPayment(e) {
+    e.preventDefault();
+    if (!currentDriver) return;
+    const amt = Number(document.getElementById('drvPayAmount').value) || 0;
+    const note = document.getElementById('drvPayNote').value.trim();
 
-    showLoader(true, "Updating Paid...");
+    showLoader(true, "Saving Payment...");
     try {
       const res = await callApi({
-        action: 'updatePaidByDriver',
+        action: 'addPayment',
+        role: 'driver',
         driver: currentDriver.name,
         pin: currentPin,
-        tripId: tripId,
-        paid: paidVal
+        amount: amt,
+        note: note
       });
       if (res.success) {
-        showToast("Paid Amount Saved!");
-        await refreshMyTrips(false);
+        document.getElementById('drvPayAmount').value = '';
+        document.getElementById('drvPayNote').value = '';
+        showToast("Payment Saved!");
+        await refreshDriverSession(false);
       } else {
         showLoader(false);
-        alert(res.message || "Could not update!");
+        alert(res.message || "Failed!");
       }
     } catch (err) {
       showLoader(false);
@@ -609,85 +725,88 @@
     }
   }
 
-  function renderDriverPanel() {
-    let totalRent = 0;
-    let totalPaid = 0;
-    let totalDue = 0;
+  function renderDriverAll() {
+    const activeTrips = drvTrips.filter(t => t.status !== 'Closed');
+    const activePayments = drvPayments.filter(p => p.status !== 'Closed');
 
-    myTrips.forEach(t => {
-      const r = Number(t.rent) || 0;
-      const p = Number(t.paid) || 0;
-      const b = r - p;
-      totalRent += r;
-      totalPaid += p;
-      totalDue += b;
-    });
+    const rentSum = activeTrips.reduce((s, t) => s + (Number(t.rent) || 0), 0);
+    const givenSum = activePayments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+    const st = computeNetStatement(rentSum, givenSum);
 
-    document.getElementById('drvTotalRent').innerText = totalRent.toFixed(0) + " QAR";
-    document.getElementById('drvTotalPaid').innerText = totalPaid.toFixed(0) + " QAR";
-    document.getElementById('drvTotalDue').innerText = totalDue.toFixed(0) + " QAR";
+    document.getElementById('drvRentSum').innerText = rentSum.toFixed(0) + " QAR";
+    document.getElementById('drvGivenSum').innerText = givenSum.toFixed(0) + " QAR";
+    document.getElementById('drvNetLabel').innerText = st.label;
+    document.getElementById('drvNetVal').innerText = Math.abs(st.net).toFixed(0) + " QAR";
+    document.getElementById('drvHisabTag').innerText = st.net > 0 ? "Driver Pawna" : (st.net < 0 ? "Admin Pabe" : "Nil");
 
-    const activeTrips = myTrips.filter(t => t.status !== 'Closed');
-    const closedTrips = myTrips.filter(t => t.status === 'Closed');
+    const netBox = document.getElementById('drvNetBox');
+    netBox.className = "fs-box " + st.boxCls;
 
-    document.getElementById('countActive').innerText = activeTrips.length;
-    document.getElementById('countClosed').innerText = closedTrips.length;
+    document.getElementById('dCntActive').innerText = activeTrips.length;
+    document.getElementById('dCntPay').innerText = drvPayments.length;
+    document.getElementById('dCntClosed').innerText = drvClosed.length;
 
-    const activeBody = document.getElementById('driverActiveBody');
-    activeBody.innerHTML = '';
+    // Active Trips Table
+    const aBody = document.getElementById('drvActiveBody');
+    aBody.innerHTML = '';
     if (activeTrips.length === 0) {
-      activeBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">No active/pending trips.</td></tr>`;
+      aBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#64748b;">No active trips.</td></tr>`;
     } else {
       activeTrips.forEach(t => {
-        const r = Number(t.rent) || 0;
-        const p = Number(t.paid) || 0;
-        const b = r - p;
-        const badgeCls = t.status === 'Pending' ? 'b-pending' : 'b-added';
-        activeBody.innerHTML += `
+        const cls = t.status === 'Pending' ? 'b-pending' : 'b-added';
+        aBody.innerHTML += `
           <tr>
             <td><small style="color:#64748b">${t.date}</small><br><b>${t.id}</b></td>
             <td>${t.details}</td>
-            <td><b>${r}</b></td>
-            <td><b>${p}</b></td>
-            <td><b style="color:${b > 0 ? '#d97706' : '#059669'}">${b}</b></td>
-            <td>
-              <div style="display:flex; gap:5px; align-items:center;">
-                <input type="number" class="num-input" id="drv_paid_${t.id}" value="${p}" min="0" step="0.5">
-                <button class="btn btn-primary btn-sm" onclick="saveDriverPaid('${t.id}')">Save</button>
-              </div>
-            </td>
-            <td><span class="badge ${badgeCls}">${t.status}</span></td>
+            <td><b>${Number(t.rent) > 0 ? Number(t.rent) + ' QAR' : '<span style="color:#d97706">Pending</span>'}</b></td>
+            <td><span class="badge ${cls}">${t.status}</span></td>
           </tr>
         `;
       });
     }
 
-    const closedBody = document.getElementById('driverClosedBody');
-    closedBody.innerHTML = '';
-    if (closedTrips.length === 0) {
-      closedBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No closed hisab yet.</td></tr>`;
+    // Payments History Table
+    const pBody = document.getElementById('drvPaymentsBody');
+    pBody.innerHTML = '';
+    if (drvPayments.length === 0) {
+      pBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#64748b;">No payment entries yet.</td></tr>`;
     } else {
-      closedTrips.forEach(t => {
-        const r = Number(t.rent) || 0;
-        const p = Number(t.paid) || 0;
-        const b = r - p;
-        closedBody.innerHTML += `
+      drvPayments.forEach(p => {
+        const cls = p.status === 'Closed' ? 'b-closed' : 'b-added';
+        pBody.innerHTML += `
           <tr>
-            <td><small style="color:#64748b">${t.date}</small><br><b>${t.id}</b></td>
-            <td>${t.details}</td>
-            <td><b>${r}</b></td>
-            <td><b style="color:#059669">${p}</b></td>
-            <td><b>${b}</b></td>
-            <td><span class="badge b-closed">${t.closedDate || 'Closed'}</span></td>
+            <td><small style="color:#64748b">${p.date}</small><br><b>${p.id}</b></td>
+            <td><b style="color:#059669">${Number(p.amount)} QAR</b></td>
+            <td>${p.note || '-'}</td>
+            <td><span class="badge ${cls}">${p.status}</span></td>
+          </tr>
+        `;
+      });
+    }
+
+    // Closed Hisab Table
+    const cBody = document.getElementById('drvClosedBody');
+    cBody.innerHTML = '';
+    if (drvClosed.length === 0) {
+      cBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">No closed hisab records yet.</td></tr>`;
+    } else {
+      drvClosed.forEach(c => {
+        cBody.innerHTML += `
+          <tr>
+            <td><small style="color:#64748b">${c.closedDate}</small><br><b>${c.closeId}</b></td>
+            <td><b>${Number(c.totalRent)} QAR</b></td>
+            <td><b style="color:#059669">${Number(c.totalGiven)} QAR</b></td>
+            <td><b>${Number(c.netBalance)} QAR</b> (${c.direction})</td>
+            <td><span class="badge b-closed">Closed</span></td>
           </tr>
         `;
       });
     }
   }
 
-  // ---------------- ADMIN PANEL LOGIC ----------------
+  // ---------------- ADMIN PANEL ----------------
   async function loadAdminData(force) {
-    showLoader(true, "Loading Admin Data...");
+    showLoader(true, "Loading Ledger...");
     try {
       const res = await callApi({ action: 'getAdminData', adminPin: adminPin, force: force });
       showLoader(false);
@@ -699,24 +818,45 @@
         return;
       }
 
-      driverList = res.drivers || [];
-      allTrips = res.trips || [];
-      populateAdminDrivers();
-      renderAdminTable();
+      admDrivers = res.drivers || [];
+      admTrips = res.trips || [];
+      admPayments = res.payments || [];
+      admClosed = res.closedHistory || [];
+
+      populateAdminDriverSelects();
+      renderAdminAll();
     } catch (err) {
       showLoader(false);
-      alert("Admin data load failed!");
+      alert("Failed to load admin data!");
     }
   }
 
-  function populateAdminDrivers() {
-    const sel = document.getElementById('admFilterDriver');
-    const prev = sel.value;
-    sel.innerHTML = '<option value="ALL">All Drivers</option>';
-    driverList.forEach(d => {
-      sel.innerHTML += `<option value="${d.name}">${d.name}</option>`;
+  function populateAdminDriverSelects() {
+    const fSel = document.getElementById('admFilterDriver');
+    const pSel = document.getElementById('admPayDriver');
+    const prevF = fSel.value;
+    const prevP = pSel.value;
+
+    fSel.innerHTML = '<option value="ALL">All Drivers</option>';
+    pSel.innerHTML = '<option value="">Choose driver...</option>';
+
+    admDrivers.forEach(d => {
+      fSel.innerHTML += `<option value="${d.name}">${d.name}</option>`;
+      pSel.innerHTML += `<option value="${d.name}">${d.name}</option>`;
     });
-    if (prev) sel.value = prev;
+
+    if (prevF) fSel.value = prevF;
+    if (prevP) pSel.value = prevP;
+  }
+
+  function switchAdminSub(sub) {
+    document.getElementById('aSubActive').classList.toggle('active', sub === 'active');
+    document.getElementById('aSubPayments').classList.toggle('active', sub === 'payments');
+    document.getElementById('aSubClosed').classList.toggle('active', sub === 'closed');
+
+    document.getElementById('adm-tab-active').classList.toggle('hidden', sub !== 'active');
+    document.getElementById('adm-tab-payments').classList.toggle('hidden', sub !== 'payments');
+    document.getElementById('adm-tab-closed').classList.toggle('hidden', sub !== 'closed');
   }
 
   function resetAdminFilters() {
@@ -724,24 +864,38 @@
     document.getElementById('admFilterStatus').value = 'OPEN';
     document.getElementById('admFromDate').value = '';
     document.getElementById('admToDate').value = '';
-    document.getElementById('selectAllChk').checked = false;
-    renderAdminTable();
+    document.getElementById('admSelectAll').checked = false;
+    renderAdminAll();
   }
 
-  // স্ট্রিং তারিখ থেকে YYYY-MM-DD বের করার ফাংশন
-  function extractIsoDate(dateStr) {
-    if (!dateStr) return '';
-    if (/^\d{4}-\d{2}-\d{2}/.test(dateStr)) {
-      return dateStr.slice(0, 10);
+  async function submitAdminPayment(e) {
+    e.preventDefault();
+    const drv = document.getElementById('admPayDriver').value;
+    const amt = Number(document.getElementById('admPayAmount').value) || 0;
+    const note = document.getElementById('admPayNote').value.trim();
+
+    showLoader(true, "Adding Payment...");
+    try {
+      const res = await callApi({
+        action: 'addPayment',
+        role: 'admin',
+        driver: drv,
+        amount: amt,
+        note: note
+      });
+      if (res.success) {
+        document.getElementById('admPayAmount').value = '';
+        document.getElementById('admPayNote').value = '';
+        showToast("Payment Added: " + res.paymentId);
+        await loadAdminData(true);
+      } else {
+        showLoader(false);
+        alert(res.message || "Failed!");
+      }
+    } catch (err) {
+      showLoader(false);
+      alert("Network error!");
     }
-    const parsed = new Date(dateStr);
-    if (!isNaN(parsed.getTime())) {
-      const y = parsed.getFullYear();
-      const m = String(parsed.getMonth() + 1).padStart(2, '0');
-      const d = String(parsed.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-    return '';
   }
 
   function getFilteredAdminTrips() {
@@ -750,63 +904,84 @@
     const fromD = document.getElementById('admFromDate').value;
     const toD = document.getElementById('admToDate').value;
 
-    return allTrips.filter(t => {
+    return admTrips.filter(t => {
       const matchDrv = (drv === 'ALL' || t.driver === drv);
       const matchSts = (sts === 'ALL') ||
                        (sts === 'OPEN' && t.status !== 'Closed') ||
                        (sts === 'Closed' && t.status === 'Closed');
-
-      const iso = extractIsoDate(t.date);
+      const iso = t.isoDate || '';
       const matchFrom = (!fromD || !iso || iso >= fromD);
       const matchTo = (!toD || !iso || iso <= toD);
-
       return matchDrv && matchSts && matchFrom && matchTo;
     });
   }
 
-  function renderAdminTable() {
-    const filtered = getFilteredAdminTrips();
-    const tbody = document.getElementById('adminTableBody');
-    tbody.innerHTML = '';
+  function getFilteredAdminPayments() {
+    const drv = document.getElementById('admFilterDriver').value;
+    const fromD = document.getElementById('admFromDate').value;
+    const toD = document.getElementById('admToDate').value;
 
-    let sumRent = 0;
-    let sumPaid = 0;
-    let sumDue = 0;
+    return admPayments.filter(p => {
+      const matchDrv = (drv === 'ALL' || p.driver === drv);
+      const iso = p.isoDate || '';
+      const matchFrom = (!fromD || !iso || iso >= fromD);
+      const matchTo = (!toD || !iso || iso <= toD);
+      return matchDrv && matchFrom && matchTo;
+    });
+  }
 
-    if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#64748b;">No matching records found.</td></tr>`;
+  function renderAdminAll() {
+    const filteredTrips = getFilteredAdminTrips();
+    const filteredPayments = getFilteredAdminPayments();
+    const drv = document.getElementById('admFilterDriver').value;
+
+    // Unclosed Rent & Active Given হিসাব (বা নির্দিষ্ট ড্রাইভারের স্টেটমেন্ট)
+    const relevantOpenTrips = admTrips.filter(t => t.status !== 'Closed' && (drv === 'ALL' || t.driver === drv));
+    const relevantOpenPayments = admPayments.filter(p => p.status !== 'Closed' && (drv === 'ALL' || p.driver === drv));
+
+    const rentSum = relevantOpenTrips.reduce((s, t) => s + (Number(t.rent) || 0), 0);
+    const givenSum = relevantOpenPayments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+    const st = computeNetStatement(rentSum, givenSum);
+
+    document.getElementById('admFloatRent').innerText = rentSum.toFixed(0) + " QAR";
+    document.getElementById('admFloatGiven').innerText = givenSum.toFixed(0) + " QAR";
+    document.getElementById('admFloatNetLabel').innerText = st.label;
+    document.getElementById('admFloatNetVal').innerText = Math.abs(st.net).toFixed(0) + " QAR";
+    document.getElementById('admFloatDir').innerText = st.net > 0 ? "Driver Pawna" : (st.net < 0 ? "Admin Pabe" : "Nil");
+    document.getElementById('admFloatNetBox').className = "fs-box " + st.boxCls;
+
+    document.getElementById('admStatementBanner').innerHTML = `
+      Rent: ${rentSum.toFixed(0)} QAR | Given: ${givenSum.toFixed(0)} QAR |
+      <span class="badge ${st.badgeCls}" style="font-size:12px;">${st.text}</span>
+    `;
+
+    document.getElementById('rcpRent').innerText = rentSum.toFixed(0) + " QAR";
+    document.getElementById('rcpGiven').innerText = givenSum.toFixed(0) + " QAR";
+    document.getElementById('rcpNet').innerText = Math.abs(st.net).toFixed(0) + " QAR";
+    document.getElementById('rcpDir').innerText = st.net > 0 ? "Driver Pawna" : (st.net < 0 ? "Admin Pabe" : "Settled");
+
+    // Trips Table
+    const tBody = document.getElementById('admTripsBody');
+    tBody.innerHTML = '';
+    if (filteredTrips.length === 0) {
+      tBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">No trips found for selected filter.</td></tr>`;
     } else {
-      filtered.forEach(t => {
-        const r = Number(t.rent) || 0;
-        const p = Number(t.paid) || 0;
-        const b = r - p;
-
-        sumRent += r;
-        sumPaid += p;
-        sumDue += b;
-
+      filteredTrips.forEach(t => {
         const isClosed = t.status === 'Closed';
         const badgeCls = t.status === 'Pending' ? 'b-pending' : (t.status === 'Rent Added' ? 'b-added' : 'b-closed');
-
-        tbody.innerHTML += `
+        tBody.innerHTML += `
           <tr>
             <td class="chk-col no-print" style="text-align:center;">
-              ${isClosed ? '🔒' : `<input type="checkbox" class="chk-box row-chk" value="${t.id}">`}
+              ${isClosed ? '🔒' : `<input type="checkbox" class="chk-box adm-row-chk" value="${t.id}">`}
             </td>
             <td><small style="color:#64748b">${t.date}</small><br><b>${t.id}</b></td>
             <td><b>${t.driver}</b></td>
             <td>${t.details}</td>
             <td>
-              ${isClosed ? `<b>${r}</b>` : `<input type="number" class="num-input" id="adm_rent_${t.id}" value="${r}" min="0" step="0.5" oninput="liveRowCalc('${t.id}')">`}
-            </td>
-            <td>
-              ${isClosed ? `<b style="color:#059669">${p}</b>` : `<input type="number" class="num-input" id="adm_paid_${t.id}" value="${p}" min="0" step="0.5" oninput="liveRowCalc('${t.id}')">`}
-            </td>
-            <td>
-              <b id="adm_due_${t.id}" style="color:${b > 0 ? '#d97706' : '#059669'}">${b}</b>
+              ${isClosed ? `<b>${Number(t.rent)} QAR</b>` : `<input type="number" class="num-input" id="adm_rent_${t.id}" value="${Number(t.rent)}" min="0" step="0.5">`}
             </td>
             <td class="no-print">
-              ${isClosed ? '-' : `<button class="btn btn-primary btn-sm" onclick="saveAdminRow('${t.id}')">Save</button>`}
+              ${isClosed ? '-' : `<button class="btn btn-primary btn-sm" onclick="saveAdminTripRent('${t.id}')">Save</button>`}
             </td>
             <td>
               <span class="badge ${badgeCls}">${t.status}</span>
@@ -817,48 +992,62 @@
       });
     }
 
-    document.getElementById('admStatCount').innerText = filtered.length;
-    document.getElementById('admStatRent').innerText = sumRent.toFixed(0) + " QAR";
-    document.getElementById('admStatPaid').innerText = sumPaid.toFixed(0) + " QAR";
-    document.getElementById('admStatDue').innerText = sumDue.toFixed(0) + " QAR";
-
-    document.getElementById('admFloatRent').innerText = sumRent.toFixed(0) + " QAR";
-    document.getElementById('admFloatPaid').innerText = sumPaid.toFixed(0) + " QAR";
-    document.getElementById('admFloatDue').innerText = sumDue.toFixed(0) + " QAR";
-
-    document.getElementById('rcpRent').innerText = sumRent.toFixed(0) + " QAR";
-    document.getElementById('rcpPaid').innerText = sumPaid.toFixed(0) + " QAR";
-    document.getElementById('rcpDue').innerText = sumDue.toFixed(0) + " QAR";
-  }
-
-  // টাইপ করার সাথে সাথে বাকি টাকা স্ক্রিনে অটো হিসাব করবে
-  function liveRowCalc(tripId) {
-    const r = Number(document.getElementById('adm_rent_' + tripId).value) || 0;
-    const p = Number(document.getElementById('adm_paid_' + tripId).value) || 0;
-    const dueEl = document.getElementById('adm_due_' + tripId);
-    const b = r - p;
-    dueEl.innerText = b;
-    dueEl.style.color = b > 0 ? '#d97706' : '#059669';
-  }
-
-  async function saveAdminRow(tripId) {
-    const rent = Number(document.getElementById('adm_rent_' + tripId).value) || 0;
-    const paid = Number(document.getElementById('adm_paid_' + tripId).value) || 0;
-
-    showLoader(true, "Saving...");
-    try {
-      const res = await callApi({
-        action: 'updateAdminRow',
-        tripId: tripId,
-        rent: rent,
-        paid: paid
+    // Payments Table
+    const pBody = document.getElementById('admPaymentsBody');
+    pBody.innerHTML = '';
+    if (filteredPayments.length === 0) {
+      pBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">No payments logged.</td></tr>`;
+    } else {
+      filteredPayments.forEach(p => {
+        const cls = p.status === 'Closed' ? 'b-closed' : 'b-added';
+        pBody.innerHTML += `
+          <tr>
+            <td><small style="color:#64748b">${p.date}</small><br><b>${p.id}</b></td>
+            <td><b>${p.driver}</b></td>
+            <td><b style="color:#059669">${Number(p.amount)} QAR</b></td>
+            <td>${p.note || '-'}</td>
+            <td><span class="badge ${cls}">${p.status}</span></td>
+          </tr>
+        `;
       });
+    }
+
+    // Closed Hisab Tab Table
+    const filteredClosed = admClosed.filter(c => drv === 'ALL' || c.driver.includes(drv));
+    document.getElementById('aCntClosed').innerText = filteredClosed.length;
+    const cBody = document.getElementById('admClosedBody');
+    cBody.innerHTML = '';
+    if (filteredClosed.length === 0) {
+      cBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">No closed hisab entries yet.</td></tr>`;
+    } else {
+      filteredClosed.forEach(c => {
+        const dCls = c.direction.includes('Pawna') ? 'b-pawna' : (c.direction.includes('Pabe') ? 'b-pabe' : 'b-nil');
+        cBody.innerHTML += `
+          <tr>
+            <td><small style="color:#64748b">${c.closedDate}</small><br><b>${c.closeId}</b></td>
+            <td><b>${c.driver}</b></td>
+            <td><b>${Number(c.totalRent)} QAR</b></td>
+            <td><b style="color:#059669">${Number(c.totalGiven)} QAR</b></td>
+            <td><b>${Math.abs(Number(c.netBalance))} QAR</b></td>
+            <td><span class="badge ${dCls}">${c.direction || 'Closed'}</span></td>
+            <td>${c.notes || '-'}</td>
+          </tr>
+        `;
+      });
+    }
+  }
+
+  async function saveAdminTripRent(tripId) {
+    const rentVal = Number(document.getElementById('adm_rent_' + tripId).value) || 0;
+    showLoader(true, "Saving Rent...");
+    try {
+      const res = await callApi({ action: 'updateTripRent', tripId: tripId, rent: rentVal });
       if (res.success) {
-        showToast("Saved!");
+        showToast("Rent Saved!");
         await loadAdminData(true);
       } else {
         showLoader(false);
-        alert("Failed to save!");
+        alert("Failed to save rent!");
       }
     } catch (err) {
       showLoader(false);
@@ -866,30 +1055,30 @@
     }
   }
 
-  function toggleSelectAll(masterChk) {
-    document.querySelectorAll('.row-chk').forEach(c => {
-      c.checked = masterChk.checked;
+  function toggleAdminSelectAll(master) {
+    document.querySelectorAll('.adm-row-chk').forEach(chk => {
+      chk.checked = master.checked;
     });
   }
 
-  async function closeCheckedTrips() {
-    const checkedBoxes = Array.from(document.querySelectorAll('.row-chk:checked'));
-    if (checkedBoxes.length === 0) {
+  async function closeCheckedAdminTrips() {
+    const checked = Array.from(document.querySelectorAll('.adm-row-chk:checked'));
+    if (checked.length === 0) {
       alert("আগে অন্তত একটি ট্রিপের পাশে চেকবক্সে টিকমার্ক (☑️) দিন!");
       return;
     }
 
-    const ids = checkedBoxes.map(cb => cb.value);
-    if (!confirm(`নির্বাচিত ${ids.length}টি ট্রিপের হিসাব Close করতে চান?`)) {
+    const ids = checked.map(c => c.value);
+    if (!confirm(`নির্বাচিত ${ids.length}টি ট্রিপের হিসাব ক্লোজ করে Closed Hisab ট্যাবে নিতে চান?`)) {
       return;
     }
 
     showLoader(true, "Closing Hisab...");
     try {
-      const res = await callApi({ action: 'closeAccounts', tripIds: ids });
+      const res = await callApi({ action: 'closeDriverHisab', tripIds: ids });
       if (res.success) {
-        document.getElementById('selectAllChk').checked = false;
-        showToast("Selected Hisab Closed!");
+        document.getElementById('admSelectAll').checked = false;
+        showToast("Hisab Closed (" + res.closeId + ")");
         await loadAdminData(true);
       } else {
         showLoader(false);
@@ -901,16 +1090,16 @@
     }
   }
 
-  function printReceipt() {
+  function printStatementReceipt() {
     const drv = document.getElementById('admFilterDriver').value;
-    const fromD = document.getElementById('admFromDate').value || 'Start';
-    const toD = document.getElementById('admToDate').value || 'Today';
-    const nowStr = new Date().toLocaleDateString('en-GB');
+    const fromD = document.getElementById('admFromDate').value || 'Beginning';
+    const toD = document.getElementById('admToDate').value || 'Current';
+    const today = new Date().toLocaleDateString('en-GB');
 
     document.getElementById('receiptMeta').innerHTML = `
       <b>Driver:</b> ${drv}<br>
-      <b>Period:</b> ${fromD} to ${toD}<br>
-      <b>Receipt Date:</b> ${nowStr}
+      <b>Date Range:</b> ${fromD} to ${toD}<br>
+      <b>Printed On:</b> ${today}
     `;
     window.print();
   }
