@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Good Dream Real Estate - Trip & Rent</title>
+  <title>Good Dream Real Estate - Trip & Rent Portal</title>
   <style>
     :root {
       --primary: #0f294a;
       --primary-light: #1e4273;
       --accent: #2563eb;
-      --bg: #f4f7fb;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
@@ -19,111 +19,175 @@
       --danger: #dc2626;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 50px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 65px; }
 
-    /* Top App Bar */
-    .navbar { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; padding: 18px 16px; text-align: center; box-shadow: 0 4px 12px rgba(15, 41, 74, 0.15); }
-    .navbar h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.6px; }
-    .navbar p { font-size: 12px; opacity: 0.85; margin-top: 3px; }
+    /* Top Header */
+    .navbar { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; padding: 16px; text-align: center; box-shadow: 0 4px 12px rgba(15, 41, 74, 0.16); }
+    .navbar h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
+    .navbar p { font-size: 12px; opacity: 0.88; margin-top: 3px; }
 
-    /* Navigation Tabs */
-    .nav-tabs { display: flex; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 20; }
-    .nav-btn { flex: 1; padding: 14px 10px; border: none; background: transparent; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; transition: 0.2s; }
-    .nav-btn.active { color: var(--primary); border-bottom-color: var(--accent); background: #f8fafc; }
+    /* Main Mode Tabs */
+    .main-tabs { display: flex; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 30; }
+    .main-tab-btn { flex: 1; padding: 13px 10px; border: none; background: transparent; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; transition: 0.2s; }
+    .main-tab-btn.active { color: var(--primary); border-bottom-color: var(--accent); background: #f8fafc; }
 
-    .container { max-width: 960px; margin: 18px auto; padding: 0 14px; }
+    .container { max-width: 1060px; margin: 16px auto; padding: 0 12px; }
+
+    /* Floating / Sticky Balance Bar */
+    .floating-balance {
+      position: sticky;
+      top: 47px;
+      z-index: 25;
+      background: rgba(15, 41, 74, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(15, 41, 74, 0.22);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .fb-item small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8; }
+    .fb-item strong { display: block; font-size: 15px; margin-top: 2px; }
+    .fb-paid strong { color: #34d399; }
+    .fb-due strong { color: #fbbf24; }
 
     /* Cards */
-    .card { background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); border: 1px solid var(--border); margin-bottom: 18px; }
-    .login-card { max-width: 420px; margin: 24px auto; text-align: center; }
-    .card-title { font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .card { background: var(--card); border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); border: 1px solid var(--border); margin-bottom: 16px; }
+    .login-card { max-width: 400px; margin: 28px auto; text-align: center; }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* Forms */
+    /* Sub Tabs inside Driver Panel */
+    .sub-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .sub-tab-btn { flex: 1; padding: 10px; border-radius: 8px; border: 1.5px solid var(--border); background: #fff; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.2s; }
+    .sub-tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Forms & Inputs */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
-    .form-group { margin-bottom: 14px; text-align: left; }
-    label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.3px; }
-    input, select, textarea { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; transition: 0.2s; }
-    .pin-input { text-align: center; font-size: 20px; letter-spacing: 8px; font-weight: 700; }
-    textarea { resize: vertical; min-height: 85px; line-height: 1.4; }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 768px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } .floating-balance { top: 45px; padding: 10px; } .fb-item strong { font-size: 13px; } }
 
-    .error-msg { color: var(--danger); font-size: 13px; font-weight: 600; margin-bottom: 12px; min-height: 18px; }
+    .form-group { margin-bottom: 12px; text-align: left; }
+    label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.3px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; transition: 0.2s; }
+    .pin-input { text-align: center; font-size: 20px; letter-spacing: 8px; font-weight: 700; }
+    textarea { resize: vertical; min-height: 75px; line-height: 1.4; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+    .error-msg { color: var(--danger); font-size: 13px; font-weight: 600; margin-bottom: 10px; min-height: 18px; }
 
     /* Buttons */
-    .btn { padding: 11px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn-primary { background: var(--accent); color: #fff; width: 100%; font-size: 15px; }
+    .btn { padding: 10px 14px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: #1d4ed8; }
+    .btn-full { width: 100%; padding: 12px; font-size: 14px; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-success:hover { background: #047857; }
     .btn-dark { background: #1e293b; color: #fff; }
+    .btn-dark:hover { background: #0f172a; }
     .btn-outline-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
-    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 6px; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; }
 
-    /* Driver Session Banner */
-    .session-bar { display: flex; justify-content: space-between; align-items: center; background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px 15px; border-radius: 10px; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+    /* Session Banner */
+    .session-bar { display: flex; justify-content: space-between; align-items: center; background: #eff6ff; border: 1px solid #bfdbfe; padding: 11px 14px; border-radius: 10px; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
 
-    /* KPI Strip */
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-    .kpi-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
-    .kpi-card span { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-    .kpi-card h3 { font-size: 18px; color: var(--primary); margin-top: 4px; }
-
-    /* Action Bar */
-    .action-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #eff6ff; padding: 12px 15px; border-radius: 10px; border: 1px solid #bfdbfe; margin-bottom: 14px; }
+    /* Admin Action Bar */
+    .admin-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #f8fafc; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .toolbar-stats { display: flex; gap: 16px; flex-wrap: wrap; }
+    .toolbar-stats div span { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; display: block; }
+    .toolbar-stats div strong { font-size: 16px; color: var(--primary); }
 
     /* Tables */
     .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
-    th { background: #f1f5f9; color: #334155; font-weight: 700; text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f1f5f9; color: #334155; font-weight: 700; text-align: left; padding: 10px 9px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 9px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     tr:hover td { background: #f8fafc; }
 
-    .badge { padding: 4px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .num-input { width: 78px; padding: 5px 7px; border: 1.5px solid #94a3b8; border-radius: 6px; font-weight: 600; font-size: 13px; }
+    .chk-box { width: 17px; height: 17px; cursor: pointer; accent-color: var(--success); }
+
+    .badge { padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block; }
     .b-pending { background: #fef3c7; color: #b45309; }
     .b-added { background: #dbeafe; color: #1d4ed8; }
     .b-closed { background: #dcfce7; color: #15803d; }
 
-    .rent-box { width: 80px; padding: 6px 8px; border: 1.5px solid #94a3b8; border-radius: 6px; font-weight: 600; }
     .hidden { display: none !important; }
 
-    /* Toast Notification */
-    #toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 16px rgba(0,0,0,0.2); z-index: 1000; transition: 0.3s; opacity: 0; pointer-events: none; }
+    /* Toast & Loader */
+    #toast { position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; box-shadow: 0 6px 16px rgba(0,0,0,0.22); z-index: 2000; transition: 0.25s; opacity: 0; pointer-events: none; }
     #toast.show { opacity: 1; }
 
-    /* Loader */
-    #loader { position: fixed; inset: 0; background: rgba(255,255,255,0.88); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 999; font-weight: 700; color: var(--primary); gap: 10px; }
-    .spinner { width: 32px; height: 32px; border: 4px solid #cbd5e1; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    #loader { position: fixed; inset: 0; background: rgba(255,255,255,0.78); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1500; font-weight: 700; color: var(--primary); gap: 8px; }
+    .spinner { width: 28px; height: 28px; border: 3.5px solid #cbd5e1; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Print Voucher Styling */
-    .voucher-head, .voucher-foot { display: none; }
+    /* Print / PDF Receipt Styling */
+    .receipt-head, .receipt-summary, .receipt-foot { display: none; }
     @media print {
-      body { background: #fff; padding: 0; }
-      .navbar, .nav-tabs, #driver-view, .no-print, .action-bar, .kpi-grid { display: none !important; }
+      body { background: #fff; padding: 0; color: #000; }
+      .navbar, .main-tabs, .floating-balance, #driver-view, .no-print, .admin-toolbar { display: none !important; }
       .container { max-width: 100%; margin: 0; padding: 0; }
-      .card { border: none; box-shadow: none; padding: 0; }
-      .voucher-head { display: block; text-align: center; border-bottom: 2px solid #000; padding-bottom: 12px; margin-bottom: 16px; }
-      .voucher-foot { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 10px; }
-      .sig-line { border-top: 1px solid #000; width: 180px; text-align: center; padding-top: 5px; font-size: 12px; font-weight: 600; }
-      table, th, td { border: 1px solid #64748b; }
-      .rent-box { border: none; padding: 0; font-weight: bold; }
+      .card { border: none; box-shadow: none; padding: 0; margin: 0; }
+      .table-wrap { border: none; overflow: visible; }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      th, td { border: 1px solid #475569; padding: 7px 6px; color: #000; }
+      th { background: #e2e8f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .num-input { border: none; background: transparent; padding: 0; width: auto; font-weight: 700; color: #000; }
+      .chk-col { display: none !important; }
+
+      .receipt-head {
+        display: block;
+        border-bottom: 2px solid #0f294a;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+      .receipt-top-row { display: flex; justify-content: space-between; align-items: flex-start; }
+      .receipt-company h2 { font-size: 18px; color: #0f294a; }
+      .receipt-company p { font-size: 11px; color: #334155; }
+      .receipt-meta { text-align: right; font-size: 11px; line-height: 1.5; }
+
+      .receipt-summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 12px 0;
+        padding: 10px;
+        border: 1px solid #94a3b8;
+        background: #f8fafc !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .receipt-summary div span { font-size: 10px; text-transform: uppercase; font-weight: 700; display: block; color: #475569; }
+      .receipt-summary div strong { font-size: 14px; color: #000; }
+
+      .receipt-foot {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 45px;
+        padding-top: 10px;
+      }
+      .sig-box { width: 175px; border-top: 1px solid #000; text-align: center; padding-top: 5px; font-size: 11px; font-weight: 700; }
     }
   </style>
 </head>
 <body>
 
-<div id="loader" class="hidden"><div class="spinner"></div><span>Connecting...</span></div>
+<div id="loader" class="hidden"><div class="spinner"></div><span id="loaderText">Loading...</span></div>
 <div id="toast"></div>
 
 <div class="navbar">
   <h1>GOOD DREAM REAL ESTATE</h1>
-  <p>Driver Trip & Rent Management System</p>
+  <p>Driver Trip, Payment & Settlement Portal</p>
 </div>
 
-<div class="nav-tabs">
-  <button class="nav-btn active" onclick="switchTab('driver')">🔐 Driver PIN Login</button>
-  <button class="nav-btn" onclick="switchTab('admin')">🛡️ Admin Panel</button>
+<div class="main-tabs">
+  <button class="main-tab-btn active" onclick="switchMainTab('driver')">🚗 Driver Panel</button>
+  <button class="main-tab-btn" onclick="switchMainTab('admin')">🛡️ Admin Panel</button>
 </div>
 
 <div class="container">
@@ -133,31 +197,49 @@
 
     <!-- Step 1: PIN Only Login -->
     <div id="driver-login-card" class="card login-card">
-      <h3 style="color:var(--primary); margin-bottom:6px;">Enter Your PIN</h3>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">সঠিক PIN দিলে সরাসরি আপনার পেজ ওপেন হবে</p>
+      <h3 style="color:var(--primary); margin-bottom:5px;">Driver PIN Login</h3>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">সঠিক PIN দিলে সরাসরি আপনার পেজ ওপেন হবে</p>
       <form onsubmit="loginWithPin(event)">
         <div class="form-group">
-          <label>Driver PIN *</label>
+          <label>Your PIN *</label>
           <input type="password" id="driverPinInput" class="pin-input" maxlength="8" placeholder="••••" autocomplete="off" required>
         </div>
         <div id="pinErrorMsg" class="error-msg"></div>
-        <button type="submit" class="btn btn-primary">Enter</button>
+        <button type="submit" class="btn btn-primary btn-full">Enter My Page</button>
       </form>
     </div>
 
-    <!-- Step 2: Driver Own Workspace -->
+    <!-- Step 2: Logged-In Driver Workspace -->
     <div id="driver-workspace" class="hidden">
+
+      <!-- Floating / Sticky Summary (মোট Rent, কত টাকা দিয়েছে, কত বাকি) -->
+      <div class="floating-balance">
+        <div class="fb-item">
+          <small>Total Rent</small>
+          <strong id="drvTotalRent">0 QAR</strong>
+        </div>
+        <div class="fb-item fb-paid">
+          <small>Total Paid / Given</small>
+          <strong id="drvTotalPaid">0 QAR</strong>
+        </div>
+        <div class="fb-item fb-due">
+          <small>Balance Due (Baki)</small>
+          <strong id="drvTotalDue">0 QAR</strong>
+        </div>
+      </div>
+
       <div class="session-bar">
         <div>
           <span style="font-size:12px; color:#475569;">Driver:</span>
-          <strong id="activeDriverBadge" style="color:var(--primary); font-size:15px; margin-left:4px;"></strong>
+          <strong id="activeDriverBadge" style="color:var(--primary); font-size:14px; margin-left:4px;"></strong>
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-sm" style="background:#e2e8f0;" onclick="refreshMyTrips()">↻ Refresh</button>
+          <button class="btn btn-sm" style="background:#e2e8f0;" onclick="refreshMyTrips(true)">↻ Refresh</button>
           <button class="btn btn-outline-danger btn-sm" onclick="logoutDriver()">Lock / Exit</button>
         </div>
       </div>
 
+      <!-- New Trip Form -->
       <div class="card">
         <div class="card-title"><span>Submit New Trip</span></div>
         <form id="tripForm" onsubmit="submitTrip(event)">
@@ -165,92 +247,165 @@
             <label>Trip Details (কোথায় গেলেন এবং কী কাজ - বিস্তারিত লিখুন) *</label>
             <textarea id="tripDetails" placeholder="যেমন: Office থেকে Villa 25 এ AC Maintenance এর জন্য গেছি..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">Submit Trip Update</button>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Paid / Given Amount (টাকা পেলে/দিলে লিখুন - অপশনাল)</label>
+              <input type="number" id="newTripPaid" min="0" step="0.5" value="0" placeholder="0">
+            </div>
+            <div class="form-group" style="display:flex; align-items:flex-end;">
+              <button type="submit" class="btn btn-primary btn-full">Submit Trip</button>
+            </div>
+          </div>
         </form>
       </div>
 
-      <div class="card">
-        <div class="card-title"><span>My Trips</span></div>
+      <!-- Driver Sub-Tabs: Active/Pending vs Closed Hisab -->
+      <div class="sub-tabs">
+        <button id="subTabActive" class="sub-tab-btn active" onclick="switchDriverSubTab('active')">📋 Active & Pending (<span id="countActive">0</span>)</button>
+        <button id="subTabClosed" class="sub-tab-btn" onclick="switchDriverSubTab('closed')">✅ Closed Hisab (<span id="countClosed">0</span>)</button>
+      </div>
+
+      <!-- Active & Pending Trips Card -->
+      <div id="driver-active-card" class="card">
+        <div class="card-title">
+          <span>Active & Pending Trips</span>
+          <small style="color:var(--muted); font-weight:500;">কত টাকা পেয়েছেন/দিয়েছেন এখানে লিখে Save করুন</small>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Date / Trip ID</th>
+                <th>Date / ID</th>
                 <th>Trip Details</th>
                 <th>Rent</th>
+                <th>Paid (Tk)</th>
+                <th>Baki</th>
+                <th>Update Paid</th>
                 <th>Status</th>
               </tr>
             </thead>
-            <tbody id="myTripsBody"></tbody>
+            <tbody id="driverActiveBody"></tbody>
           </table>
         </div>
       </div>
-    </div>
 
+      <!-- Closed Hisab Card -->
+      <div id="driver-closed-card" class="card hidden">
+        <div class="card-title"><span>Closed Hisab History</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Trip Date / ID</th>
+                <th>Trip Details</th>
+                <th>Rent</th>
+                <th>Paid (Tk)</th>
+                <th>Baki</th>
+                <th>Closed Date</th>
+              </tr>
+            </thead>
+            <tbody id="driverClosedBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
   </div>
 
   <!-- ================= ADMIN PANEL ================= -->
   <div id="admin-view" class="hidden">
 
-    <!-- Print Voucher Header -->
-    <div class="voucher-head">
-      <h2>GOOD DREAM REAL ESTATE - DOHA, QATAR</h2>
-      <p style="font-weight:600; margin-top:4px;">DRIVER TRIP & RENT SETTLEMENT VOUCHER</p>
-      <p id="printMeta" style="font-size:12px; margin-top:6px;"></p>
-    </div>
-
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <span>Shown Trips</span>
-        <h3 id="kpiTrips">0</h3>
+    <!-- Floating / Sticky Admin Summary -->
+    <div class="floating-balance">
+      <div class="fb-item">
+        <small>Filtered Rent</small>
+        <strong id="admFloatRent">0 QAR</strong>
       </div>
-      <div class="kpi-card">
-        <span>Pending Rent</span>
-        <h3 id="kpiPending" style="color:var(--warning);">0</h3>
+      <div class="fb-item fb-paid">
+        <small>Filtered Paid / Given</small>
+        <strong id="admFloatPaid">0 QAR</strong>
       </div>
-      <div class="kpi-card">
-        <span>Total Rent</span>
-        <h3 id="kpiTotal" style="color:var(--success);">0 QAR</h3>
+      <div class="fb-item fb-due">
+        <small>Filtered Balance Due</small>
+        <strong id="admFloatDue">0 QAR</strong>
       </div>
     </div>
 
     <div class="card">
-      <div class="grid-2 no-print" style="margin-bottom:12px;">
+      <!-- Print / PDF Receipt Header -->
+      <div class="receipt-head">
+        <div class="receipt-top-row">
+          <div class="receipt-company">
+            <h2>GOOD DREAM REAL ESTATE</h2>
+            <p>Doha, State of Qatar • Driver Trip & Payment Receipt</p>
+          </div>
+          <div class="receipt-meta" id="receiptMeta"></div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="grid-4 no-print" style="margin-bottom:14px;">
         <div>
-          <label>Filter by Driver</label>
-          <select id="filterDriver" onchange="renderAdminTable()">
+          <label>Driver</label>
+          <select id="admFilterDriver" onchange="renderAdminTable()">
             <option value="ALL">All Drivers</option>
           </select>
         </div>
         <div>
-          <label>Filter by Account Status</label>
-          <select id="filterStatus" onchange="renderAdminTable()">
+          <label>Status</label>
+          <select id="admFilterStatus" onchange="renderAdminTable()">
             <option value="OPEN">Unclosed (Pending + Rent Added)</option>
-            <option value="ALL">All History</option>
+            <option value="ALL">All Trips</option>
             <option value="Closed">Closed Only</option>
           </select>
         </div>
+        <div>
+          <label>From Date</label>
+          <input type="date" id="admFromDate" onchange="renderAdminTable()">
+        </div>
+        <div>
+          <label>To Date</label>
+          <input type="date" id="admToDate" onchange="renderAdminTable()">
+        </div>
       </div>
 
-      <div class="action-bar">
-        <div>
-          <span style="font-size:12px; color:#475569; font-weight:600;">Payable Balance:</span>
-          <h2 id="payableDisplay" style="color:var(--primary); font-size:20px;">0 QAR</h2>
+      <!-- Toolbar: Auto Totals + Close + Print/PDF -->
+      <div class="admin-toolbar">
+        <div class="toolbar-stats">
+          <div><span>Trips</span><strong id="admStatCount">0</strong></div>
+          <div><span>Total Rent</span><strong id="admStatRent">0 QAR</strong></div>
+          <div><span>Total Paid</span><strong id="admStatPaid" style="color:var(--success);">0 QAR</strong></div>
+          <div><span>Balance Due</span><strong id="admStatDue" style="color:var(--warning);">0 QAR</strong></div>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-dark btn-sm" onclick="printVoucher()">🖨️ Print Voucher</button>
-          <button class="btn btn-success btn-sm" onclick="closeDriverHisab()">✔️ Close Hisab</button>
+
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" style="background:#e2e8f0;" onclick="resetAdminFilters()">Clear Filter</button>
+          <button class="btn btn-sm" style="background:#e2e8f0;" onclick="loadAdminData(true)">↻ Sync</button>
+          <button class="btn btn-dark btn-sm" onclick="printReceipt()">🖨️ Print / Save PDF</button>
+          <button class="btn btn-success btn-sm" onclick="closeCheckedTrips()">✔️ Close Selected</button>
         </div>
+      </div>
+
+      <!-- Print Summary Box -->
+      <div class="receipt-summary">
+        <div><span>Total Rent</span><strong id="rcpRent">0 QAR</strong></div>
+        <div><span>Total Paid / Given</span><strong id="rcpPaid">0 QAR</strong></div>
+        <div><span>Remaining Balance</span><strong id="rcpDue">0 QAR</strong></div>
       </div>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Date / Trip ID</th>
+              <th class="chk-col no-print" style="width:34px; text-align:center;">
+                <input type="checkbox" id="selectAllChk" class="chk-box" onclick="toggleSelectAll(this)">
+              </th>
+              <th>Date / ID</th>
               <th>Driver</th>
               <th>Trip Details</th>
-              <th>Rent (QAR)</th>
+              <th>Rent</th>
+              <th>Paid (Tk)</th>
+              <th>Baki</th>
               <th class="no-print">Save</th>
               <th>Status</th>
             </tr>
@@ -259,11 +414,11 @@
         </table>
       </div>
 
-      <!-- Print Voucher Signature Footer -->
-      <div class="voucher-foot">
-        <div class="sig-line">Driver Signature</div>
-        <div class="sig-line">Prepared By (Accounts)</div>
-        <div class="sig-line">Approved By (Mudeer)</div>
+      <!-- Print Receipt Signatures -->
+      <div class="receipt-foot">
+        <div class="sig-box">Driver Signature</div>
+        <div class="sig-box">Accounts / Prepared By</div>
+        <div class="sig-box">Authorized By (Mudeer)</div>
       </div>
     </div>
   </div>
@@ -272,19 +427,21 @@
 
 <script>
   // =========================================================================
-  // ঠিক নিচের লাইনে কোটেশনের (" ") ভেতরে আপনার Apps Script Web App URL (/exec) বসাবেন
+  // নিচের লিংকে আপনার Apps Script Web App URL (/exec) বসানো আছে
   // =========================================================================
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzARzcs9h6o_lNhz-yVP691lETSe3Wd4katSpfCEUHebwsCMhWI9hRaO9bkAQSeOA/exec";
 
-  let currentDriverName = null;
+  let currentDriver = null;
   let currentPin = null;
   let myTrips = [];
+  let currentDriverSubTab = 'active';
 
   let allTrips = [];
   let driverList = [];
-  let adminPinSession = null;
+  let adminPin = null;
 
-  function showLoader(show) {
+  function showLoader(show, text = "Loading...") {
+    document.getElementById('loaderText').innerText = text;
     document.getElementById('loader').classList.toggle('hidden', !show);
   }
 
@@ -292,10 +449,9 @@
     const t = document.getElementById('toast');
     t.innerText = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
+    setTimeout(() => t.classList.remove('show'), 2800);
   }
 
-  // Apps Script API কল করার ফাংশন
   async function callApi(payload) {
     const res = await fetch(SCRIPT_URL, {
       method: "POST",
@@ -305,8 +461,8 @@
     return await res.json();
   }
 
-  function switchTab(tab) {
-    const btns = document.querySelectorAll('.nav-btn');
+  function switchMainTab(tab) {
+    const btns = document.querySelectorAll('.main-tab-btn');
     btns.forEach(b => b.classList.remove('active'));
 
     if (tab === 'driver') {
@@ -314,29 +470,29 @@
       document.getElementById('driver-view').classList.remove('hidden');
       document.getElementById('admin-view').classList.add('hidden');
     } else {
-      if (!adminPinSession) {
+      if (!adminPin) {
         const pin = prompt("Enter Admin PIN (Default: 1234):");
         if (!pin) {
-          switchTab('driver');
+          switchMainTab('driver');
           return;
         }
-        adminPinSession = pin;
+        adminPin = pin.trim();
       }
       btns[1].classList.add('active');
       document.getElementById('driver-view').classList.add('hidden');
       document.getElementById('admin-view').classList.remove('hidden');
-      loadAdminData();
+      loadAdminData(false);
     }
   }
 
-  // PIN দিয়ে ড্রাইভার লগইন
+  // ---------------- DRIVER PANEL LOGIC ----------------
   async function loginWithPin(e) {
     e.preventDefault();
     const pin = document.getElementById('driverPinInput').value.trim();
     const errEl = document.getElementById('pinErrorMsg');
     errEl.innerText = '';
 
-    showLoader(true);
+    showLoader(true, "Verifying PIN...");
     try {
       const res = await callApi({ action: 'loginByPin', pin: pin });
       showLoader(false);
@@ -347,118 +503,205 @@
         return;
       }
 
-      currentDriverName = res.driver.name;
+      currentDriver = res.driver;
       currentPin = pin;
-      myTrips = res.trips;
-
-      const badgeText = res.driver.vehicle
-        ? `${currentDriverName} (${res.driver.vehicle})`
-        : currentDriverName;
+      myTrips = res.trips || [];
 
       document.getElementById('driverPinInput').value = '';
-      document.getElementById('activeDriverBadge').innerText = badgeText;
+      document.getElementById('activeDriverBadge').innerText =
+        currentDriver.vehicle ? `${currentDriver.name} (${currentDriver.vehicle})` : currentDriver.name;
+
       document.getElementById('driver-login-card').classList.add('hidden');
       document.getElementById('driver-workspace').classList.remove('hidden');
-      renderMyTrips();
-      showToast("Welcome, " + currentDriverName);
+      renderDriverPanel();
+      showToast("Welcome, " + currentDriver.name);
     } catch (err) {
       showLoader(false);
-      errEl.innerText = "Network Error! Apps Script URL চেক করুন।";
+      errEl.innerText = "Connection error! URL চেক করুন।";
     }
   }
 
   function logoutDriver() {
-    currentDriverName = null;
+    currentDriver = null;
     currentPin = null;
     myTrips = [];
-    document.getElementById('myTripsBody').innerHTML = '';
-    document.getElementById('pinErrorMsg').innerText = '';
     document.getElementById('driver-workspace').classList.add('hidden');
     document.getElementById('driver-login-card').classList.remove('hidden');
   }
 
-  async function refreshMyTrips() {
+  async function refreshMyTrips(showMsg = false) {
     if (!currentPin) return;
-    showLoader(true);
+    showLoader(true, "Syncing...");
     try {
       const res = await callApi({ action: 'loginByPin', pin: currentPin });
       showLoader(false);
       if (res.success) {
-        myTrips = res.trips;
-        renderMyTrips();
-        showToast("Updated!");
+        myTrips = res.trips || [];
+        renderDriverPanel();
+        if (showMsg) showToast("Updated!");
       }
     } catch (err) {
       showLoader(false);
-      alert("Refresh failed!");
     }
+  }
+
+  function switchDriverSubTab(sub) {
+    currentDriverSubTab = sub;
+    document.getElementById('subTabActive').classList.toggle('active', sub === 'active');
+    document.getElementById('subTabClosed').classList.toggle('active', sub === 'closed');
+    document.getElementById('driver-active-card').classList.toggle('hidden', sub !== 'active');
+    document.getElementById('driver-closed-card').classList.toggle('hidden', sub !== 'closed');
   }
 
   async function submitTrip(e) {
     e.preventDefault();
-    if (!currentDriverName) return;
+    if (!currentDriver) return;
 
     const details = document.getElementById('tripDetails').value.trim();
-    showLoader(true);
+    const paid = Number(document.getElementById('newTripPaid').value) || 0;
+
+    showLoader(true, "Saving Trip...");
     try {
       const res = await callApi({
         action: 'addTrip',
-        driver: currentDriverName,
-        details: details
+        driver: currentDriver.name,
+        details: details,
+        paid: paid
       });
       if (res.success) {
         document.getElementById('tripDetails').value = '';
-        showToast("Trip Submitted! ID: " + res.tripId);
-        await refreshMyTrips();
+        document.getElementById('newTripPaid').value = '0';
+        showToast("Trip Added: " + res.tripId);
+        await refreshMyTrips(false);
       } else {
         showLoader(false);
-        alert("Submit failed!");
+        alert("Failed to submit!");
       }
     } catch (err) {
       showLoader(false);
-      alert("Connection error!");
+      alert("Network error!");
     }
   }
 
-  function renderMyTrips() {
-    const tbody = document.getElementById('myTripsBody');
-    tbody.innerHTML = '';
+  async function saveDriverPaid(tripId) {
+    const inputEl = document.getElementById('drv_paid_' + tripId);
+    const paidVal = Number(inputEl.value) || 0;
 
-    if (myTrips.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#64748b;">No trips found yet.</td></tr>`;
-      return;
+    showLoader(true, "Updating Paid...");
+    try {
+      const res = await callApi({
+        action: 'updatePaidByDriver',
+        driver: currentDriver.name,
+        pin: currentPin,
+        tripId: tripId,
+        paid: paidVal
+      });
+      if (res.success) {
+        showToast("Paid Amount Saved!");
+        await refreshMyTrips(false);
+      } else {
+        showLoader(false);
+        alert(res.message || "Could not update!");
+      }
+    } catch (err) {
+      showLoader(false);
+      alert("Network error!");
     }
+  }
+
+  function renderDriverPanel() {
+    let totalRent = 0;
+    let totalPaid = 0;
+    let totalDue = 0;
 
     myTrips.forEach(t => {
-      const badgeCls = t.status === 'Pending' ? 'b-pending' : (t.status === 'Rent Added' ? 'b-added' : 'b-closed');
-      tbody.innerHTML += `
-        <tr>
-          <td><small style="color:#64748b">${t.date}</small><br><b>${t.id}</b></td>
-          <td>${t.details}</td>
-          <td><b>${t.rent > 0 ? t.rent + ' QAR' : '<span style="color:#d97706">Pending</span>'}</b></td>
-          <td><span class="badge ${badgeCls}">${t.status}</span></td>
-        </tr>
-      `;
+      const r = Number(t.rent) || 0;
+      const p = Number(t.paid) || 0;
+      const b = r - p;
+      totalRent += r;
+      totalPaid += p;
+      totalDue += b;
     });
+
+    document.getElementById('drvTotalRent').innerText = totalRent.toFixed(0) + " QAR";
+    document.getElementById('drvTotalPaid').innerText = totalPaid.toFixed(0) + " QAR";
+    document.getElementById('drvTotalDue').innerText = totalDue.toFixed(0) + " QAR";
+
+    const activeTrips = myTrips.filter(t => t.status !== 'Closed');
+    const closedTrips = myTrips.filter(t => t.status === 'Closed');
+
+    document.getElementById('countActive').innerText = activeTrips.length;
+    document.getElementById('countClosed').innerText = closedTrips.length;
+
+    const activeBody = document.getElementById('driverActiveBody');
+    activeBody.innerHTML = '';
+    if (activeTrips.length === 0) {
+      activeBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;">No active/pending trips.</td></tr>`;
+    } else {
+      activeTrips.forEach(t => {
+        const r = Number(t.rent) || 0;
+        const p = Number(t.paid) || 0;
+        const b = r - p;
+        const badgeCls = t.status === 'Pending' ? 'b-pending' : 'b-added';
+        activeBody.innerHTML += `
+          <tr>
+            <td><small style="color:#64748b">${t.date}</small><br><b>${t.id}</b></td>
+            <td>${t.details}</td>
+            <td><b>${r}</b></td>
+            <td><b>${p}</b></td>
+            <td><b style="color:${b > 0 ? '#d97706' : '#059669'}">${b}</b></td>
+            <td>
+              <div style="display:flex; gap:5px; align-items:center;">
+                <input type="number" class="num-input" id="drv_paid_${t.id}" value="${p}" min="0" step="0.5">
+                <button class="btn btn-primary btn-sm" onclick="saveDriverPaid('${t.id}')">Save</button>
+              </div>
+            </td>
+            <td><span class="badge ${badgeCls}">${t.status}</span></td>
+          </tr>
+        `;
+      });
+    }
+
+    const closedBody = document.getElementById('driverClosedBody');
+    closedBody.innerHTML = '';
+    if (closedTrips.length === 0) {
+      closedBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">No closed hisab yet.</td></tr>`;
+    } else {
+      closedTrips.forEach(t => {
+        const r = Number(t.rent) || 0;
+        const p = Number(t.paid) || 0;
+        const b = r - p;
+        closedBody.innerHTML += `
+          <tr>
+            <td><small style="color:#64748b">${t.date}</small><br><b>${t.id}</b></td>
+            <td>${t.details}</td>
+            <td><b>${r}</b></td>
+            <td><b style="color:#059669">${p}</b></td>
+            <td><b>${b}</b></td>
+            <td><span class="badge b-closed">${t.closedDate || 'Closed'}</span></td>
+          </tr>
+        `;
+      });
+    }
   }
 
-  // Admin Panel Functions
-  async function loadAdminData() {
-    showLoader(true);
+  // ---------------- ADMIN PANEL LOGIC ----------------
+  async function loadAdminData(force) {
+    showLoader(true, "Loading Admin Data...");
     try {
-      const res = await callApi({ action: 'getAdminData', adminPin: adminPinSession });
+      const res = await callApi({ action: 'getAdminData', adminPin: adminPin, force: force });
       showLoader(false);
 
       if (!res.success) {
-        adminPinSession = null;
+        adminPin = null;
         alert(res.message || "Wrong Admin PIN!");
-        switchTab('driver');
+        switchMainTab('driver');
         return;
       }
 
-      driverList = res.drivers;
-      allTrips = res.trips;
-      populateAdminDropdown();
+      driverList = res.drivers || [];
+      allTrips = res.trips || [];
+      populateAdminDrivers();
       renderAdminTable();
     } catch (err) {
       showLoader(false);
@@ -466,124 +709,210 @@
     }
   }
 
-  function populateAdminDropdown() {
-    const fSel = document.getElementById('filterDriver');
-    const prevF = fSel.value;
-    fSel.innerHTML = '<option value="ALL">All Drivers</option>';
+  function populateAdminDrivers() {
+    const sel = document.getElementById('admFilterDriver');
+    const prev = sel.value;
+    sel.innerHTML = '<option value="ALL">All Drivers</option>';
     driverList.forEach(d => {
-      fSel.innerHTML += `<option value="${d.name}">${d.name}</option>`;
+      sel.innerHTML += `<option value="${d.name}">${d.name}</option>`;
     });
-    if (prevF) fSel.value = prevF;
+    if (prev) sel.value = prev;
+  }
+
+  function resetAdminFilters() {
+    document.getElementById('admFilterDriver').value = 'ALL';
+    document.getElementById('admFilterStatus').value = 'OPEN';
+    document.getElementById('admFromDate').value = '';
+    document.getElementById('admToDate').value = '';
+    document.getElementById('selectAllChk').checked = false;
+    renderAdminTable();
+  }
+
+  // স্ট্রিং তারিখ থেকে YYYY-MM-DD বের করার ফাংশন
+  function extractIsoDate(dateStr) {
+    if (!dateStr) return '';
+    if (/^\d{4}-\d{2}-\d{2}/.test(dateStr)) {
+      return dateStr.slice(0, 10);
+    }
+    const parsed = new Date(dateStr);
+    if (!isNaN(parsed.getTime())) {
+      const y = parsed.getFullYear();
+      const m = String(parsed.getMonth() + 1).padStart(2, '0');
+      const d = String(parsed.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+    return '';
+  }
+
+  function getFilteredAdminTrips() {
+    const drv = document.getElementById('admFilterDriver').value;
+    const sts = document.getElementById('admFilterStatus').value;
+    const fromD = document.getElementById('admFromDate').value;
+    const toD = document.getElementById('admToDate').value;
+
+    return allTrips.filter(t => {
+      const matchDrv = (drv === 'ALL' || t.driver === drv);
+      const matchSts = (sts === 'ALL') ||
+                       (sts === 'OPEN' && t.status !== 'Closed') ||
+                       (sts === 'Closed' && t.status === 'Closed');
+
+      const iso = extractIsoDate(t.date);
+      const matchFrom = (!fromD || !iso || iso >= fromD);
+      const matchTo = (!toD || !iso || iso <= toD);
+
+      return matchDrv && matchSts && matchFrom && matchTo;
+    });
   }
 
   function renderAdminTable() {
-    const dFilter = document.getElementById('filterDriver').value;
-    const sFilter = document.getElementById('filterStatus').value;
+    const filtered = getFilteredAdminTrips();
     const tbody = document.getElementById('adminTableBody');
     tbody.innerHTML = '';
 
-    let totalRent = 0;
-    let pendingCount = 0;
+    let sumRent = 0;
+    let sumPaid = 0;
+    let sumDue = 0;
 
-    const filtered = allTrips.filter(t => {
-      const matchD = (dFilter === 'ALL' || t.driver === dFilter);
-      const matchS = (sFilter === 'ALL') ||
-                     (sFilter === 'OPEN' && t.status !== 'Closed') ||
-                     (sFilter === 'Closed' && t.status === 'Closed');
-      return matchD && matchS;
-    });
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#64748b;">No matching records found.</td></tr>`;
+    } else {
+      filtered.forEach(t => {
+        const r = Number(t.rent) || 0;
+        const p = Number(t.paid) || 0;
+        const b = r - p;
 
-    filtered.forEach(t => {
-      totalRent += Number(t.rent);
-      if (t.status === 'Pending') pendingCount++;
+        sumRent += r;
+        sumPaid += p;
+        sumDue += b;
 
-      const isClosed = t.status === 'Closed';
-      const badgeCls = t.status === 'Pending' ? 'b-pending' : (t.status === 'Rent Added' ? 'b-added' : 'b-closed');
+        const isClosed = t.status === 'Closed';
+        const badgeCls = t.status === 'Pending' ? 'b-pending' : (t.status === 'Rent Added' ? 'b-added' : 'b-closed');
 
-      tbody.innerHTML += `
-        <tr>
-          <td><small style="color:#64748b">${t.date}</small><br><b>${t.id}</b></td>
-          <td><b>${t.driver}</b></td>
-          <td>${t.details}</td>
-          <td>
-            ${isClosed ? `<b>${t.rent} QAR</b>` : `<input type="number" class="rent-box" id="rent_${t.id}" value="${t.rent}">`}
-          </td>
-          <td class="no-print">
-            ${isClosed ? '🔒' : `<button class="btn btn-primary btn-sm" onclick="saveRent('${t.id}')">Save</button>`}
-          </td>
-          <td>
-            <span class="badge ${badgeCls}">${t.status}</span>
-            ${t.closedDate ? `<br><small style="font-size:10px;color:#64748b">${t.closedDate}</small>` : ''}
-          </td>
-        </tr>
-      `;
-    });
+        tbody.innerHTML += `
+          <tr>
+            <td class="chk-col no-print" style="text-align:center;">
+              ${isClosed ? '🔒' : `<input type="checkbox" class="chk-box row-chk" value="${t.id}">`}
+            </td>
+            <td><small style="color:#64748b">${t.date}</small><br><b>${t.id}</b></td>
+            <td><b>${t.driver}</b></td>
+            <td>${t.details}</td>
+            <td>
+              ${isClosed ? `<b>${r}</b>` : `<input type="number" class="num-input" id="adm_rent_${t.id}" value="${r}" min="0" step="0.5" oninput="liveRowCalc('${t.id}')">`}
+            </td>
+            <td>
+              ${isClosed ? `<b style="color:#059669">${p}</b>` : `<input type="number" class="num-input" id="adm_paid_${t.id}" value="${p}" min="0" step="0.5" oninput="liveRowCalc('${t.id}')">`}
+            </td>
+            <td>
+              <b id="adm_due_${t.id}" style="color:${b > 0 ? '#d97706' : '#059669'}">${b}</b>
+            </td>
+            <td class="no-print">
+              ${isClosed ? '-' : `<button class="btn btn-primary btn-sm" onclick="saveAdminRow('${t.id}')">Save</button>`}
+            </td>
+            <td>
+              <span class="badge ${badgeCls}">${t.status}</span>
+              ${t.closedDate ? `<br><small style="font-size:10px;color:#64748b">${t.closedDate}</small>` : ''}
+            </td>
+          </tr>
+        `;
+      });
+    }
 
-    document.getElementById('kpiTrips').innerText = filtered.length;
-    document.getElementById('kpiPending').innerText = pendingCount;
-    document.getElementById('kpiTotal').innerText = totalRent + " QAR";
-    document.getElementById('payableDisplay').innerText = totalRent + " QAR";
+    document.getElementById('admStatCount').innerText = filtered.length;
+    document.getElementById('admStatRent').innerText = sumRent.toFixed(0) + " QAR";
+    document.getElementById('admStatPaid').innerText = sumPaid.toFixed(0) + " QAR";
+    document.getElementById('admStatDue').innerText = sumDue.toFixed(0) + " QAR";
+
+    document.getElementById('admFloatRent').innerText = sumRent.toFixed(0) + " QAR";
+    document.getElementById('admFloatPaid').innerText = sumPaid.toFixed(0) + " QAR";
+    document.getElementById('admFloatDue').innerText = sumDue.toFixed(0) + " QAR";
+
+    document.getElementById('rcpRent').innerText = sumRent.toFixed(0) + " QAR";
+    document.getElementById('rcpPaid').innerText = sumPaid.toFixed(0) + " QAR";
+    document.getElementById('rcpDue').innerText = sumDue.toFixed(0) + " QAR";
   }
 
-  async function saveRent(tripId) {
-    const val = document.getElementById('rent_' + tripId).value;
-    showLoader(true);
+  // টাইপ করার সাথে সাথে বাকি টাকা স্ক্রিনে অটো হিসাব করবে
+  function liveRowCalc(tripId) {
+    const r = Number(document.getElementById('adm_rent_' + tripId).value) || 0;
+    const p = Number(document.getElementById('adm_paid_' + tripId).value) || 0;
+    const dueEl = document.getElementById('adm_due_' + tripId);
+    const b = r - p;
+    dueEl.innerText = b;
+    dueEl.style.color = b > 0 ? '#d97706' : '#059669';
+  }
+
+  async function saveAdminRow(tripId) {
+    const rent = Number(document.getElementById('adm_rent_' + tripId).value) || 0;
+    const paid = Number(document.getElementById('adm_paid_' + tripId).value) || 0;
+
+    showLoader(true, "Saving...");
     try {
-      const res = await callApi({ action: 'updateRent', tripId: tripId, rent: val });
+      const res = await callApi({
+        action: 'updateAdminRow',
+        tripId: tripId,
+        rent: rent,
+        paid: paid
+      });
       if (res.success) {
-        showToast("Rent Updated!");
-        await loadAdminData();
+        showToast("Saved!");
+        await loadAdminData(true);
       } else {
         showLoader(false);
-        alert("Update failed!");
+        alert("Failed to save!");
       }
     } catch (err) {
       showLoader(false);
-      alert("Error updating rent!");
+      alert("Network error!");
     }
   }
 
-  function printVoucher() {
-    const driver = document.getElementById('filterDriver').value;
-    const total = document.getElementById('payableDisplay').innerText;
-    const today = new Date().toLocaleDateString('en-GB');
-    document.getElementById('printMeta').innerText = `Driver: ${driver} | Total Payable: ${total} | Date: ${today}`;
-    window.print();
+  function toggleSelectAll(masterChk) {
+    document.querySelectorAll('.row-chk').forEach(c => {
+      c.checked = masterChk.checked;
+    });
   }
 
-  async function closeDriverHisab() {
-    const dFilter = document.getElementById('filterDriver').value;
-    if (dFilter === 'ALL') {
-      alert("হিসাব ক্লোজ করার আগে দয়া করে নির্দিষ্ট একজন Driver সিলেক্ট করুন!");
+  async function closeCheckedTrips() {
+    const checkedBoxes = Array.from(document.querySelectorAll('.row-chk:checked'));
+    if (checkedBoxes.length === 0) {
+      alert("আগে অন্তত একটি ট্রিপের পাশে চেকবক্সে টিকমার্ক (☑️) দিন!");
       return;
     }
 
-    const openTrips = allTrips.filter(t => t.driver === dFilter && t.status !== 'Closed');
-    if (openTrips.length === 0) {
-      alert("এই ড্রাইভারের কোনো বকেয়া (Unclosed) ট্রিপ নেই!");
+    const ids = checkedBoxes.map(cb => cb.value);
+    if (!confirm(`নির্বাচিত ${ids.length}টি ট্রিপের হিসাব Close করতে চান?`)) {
       return;
     }
 
-    const sum = openTrips.reduce((acc, item) => acc + Number(item.rent), 0);
-    if (!confirm(`${dFilter}-এর মোট ${openTrips.length}টি ট্রিপ (মোট ${sum} QAR) ক্লোজ করতে চান?`)) {
-      return;
-    }
-
-    const ids = openTrips.map(t => t.id);
-    showLoader(true);
+    showLoader(true, "Closing Hisab...");
     try {
       const res = await callApi({ action: 'closeAccounts', tripIds: ids });
       if (res.success) {
-        showToast("Hisab Closed Successfully!");
-        await loadAdminData();
+        document.getElementById('selectAllChk').checked = false;
+        showToast("Selected Hisab Closed!");
+        await loadAdminData(true);
       } else {
         showLoader(false);
-        alert("Failed to close!");
+        alert(res.message || "Close failed!");
       }
     } catch (err) {
       showLoader(false);
-      alert("Connection error!");
+      alert("Network error!");
     }
+  }
+
+  function printReceipt() {
+    const drv = document.getElementById('admFilterDriver').value;
+    const fromD = document.getElementById('admFromDate').value || 'Start';
+    const toD = document.getElementById('admToDate').value || 'Today';
+    const nowStr = new Date().toLocaleDateString('en-GB');
+
+    document.getElementById('receiptMeta').innerHTML = `
+      <b>Driver:</b> ${drv}<br>
+      <b>Period:</b> ${fromD} to ${toD}<br>
+      <b>Receipt Date:</b> ${nowStr}
+    `;
+    window.print();
   }
 </script>
 
